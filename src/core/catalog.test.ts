@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  applyCardImages,
   catalogItems,
+  expandCardCatalog,
   filterCatalog,
   findCatalogItemByName,
   searchCatalog
@@ -9,6 +11,9 @@ import {
 describe("catalog", () => {
   it("includes seed data for cards, relics, potions, and events", () => {
     expect(catalogItems.some((item) => item.kind === "card" && item.name === "Shrug It Off")).toBe(true);
+    expect(catalogItems.filter((item) => item.kind === "card")).toHaveLength(370);
+    expect(catalogItems.some((item) => item.kind === "card" && item.name === "Adrenaline")).toBe(true);
+    expect(catalogItems.some((item) => item.kind === "card" && item.name === "Writhe")).toBe(true);
     expect(catalogItems.some((item) => item.kind === "relic")).toBe(true);
     expect(catalogItems.some((item) => item.kind === "potion")).toBe(true);
     expect(catalogItems.some((item) => item.kind === "event")).toBe(true);
@@ -39,5 +44,158 @@ describe("catalog", () => {
   it("finds catalog items by normalized name", () => {
     expect(findCatalogItemByName(catalogItems, "shrug it off")?.id).toBe("card-shrug-it-off");
     expect(findCatalogItemByName(catalogItems, "Unknown Card")).toBeUndefined();
+  });
+
+  it("attaches normal and upgraded card images from manifest entries", () => {
+    const [card] = applyCardImages(
+      [
+        {
+          id: "card-bash",
+          kind: "card",
+          name: "Bash",
+          text: "Deal 8 damage. Apply 2 Vulnerable.",
+          tags: ["damage"],
+          character: "Ironclad",
+          cardType: "Attack",
+          cost: 2,
+          rarity: "Starter"
+        }
+      ],
+      [
+        {
+          name: "Bash",
+          normal_path: "cards\\Bash\\normal.png",
+          upgraded_path: "cards\\Bash\\upgraded.png",
+          text: "Deal 8 damage. Apply 2 Vulnerable.",
+          upgraded_text: "Deal 10 damage. Apply 3 Vulnerable."
+        }
+      ],
+      {}
+    );
+
+    expect(card.kind).toBe("card");
+    if (card.kind === "card") {
+      expect(card.images).toEqual({
+        normal: "/cards/Bash/normal.png",
+        upgraded: "/cards/Bash/upgraded.png"
+      });
+      expect(card.text).toBe("Deal 8 damage. Apply 2 Vulnerable.");
+      expect(card.upgradedText).toBe("Deal 10 damage. Apply 3 Vulnerable.");
+    }
+  });
+
+  it("expands image manifest entries into cards without duplicating seeded card data", () => {
+    const items = expandCardCatalog(
+      [
+        {
+          id: "card-bash",
+          kind: "card",
+          name: "Bash",
+          text: "Deal 8 damage. Apply 2 Vulnerable.",
+          tags: ["damage"],
+          character: "Ironclad",
+          cardType: "Attack",
+          cost: 2,
+          rarity: "Starter"
+        }
+      ],
+      [
+        {
+          name: "Bash",
+          normal_path: "cards\\Bash\\normal.png"
+        },
+        {
+          name: "Adrenaline",
+          normal_url: "https://slaythespire.wiki.gg/images/thumb/Green-Adrenaline.png/150px-Green-Adrenaline.png",
+          normal_path: "cards\\Adrenaline\\normal.png"
+        }
+      ]
+    );
+
+    expect(items.filter((item) => item.kind === "card")).toHaveLength(2);
+    expect(items).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: "card-adrenaline",
+          kind: "card",
+          name: "Adrenaline",
+          character: "Silent"
+        })
+      ])
+    );
+  });
+
+  it("uses card type and rarity from manifest entries", () => {
+    const items = expandCardCatalog([], [
+      {
+        name: "Adrenaline",
+        normal_url: "https://slaythespire.wiki.gg/images/thumb/Green-Adrenaline.png/150px-Green-Adrenaline.png",
+        normal_path: "cards\\Adrenaline\\normal.png",
+        type: "Skill",
+        rarity: "Rare",
+        text: "Gain [G]. Draw 2 cards. Exhaust.",
+        upgraded_text: "Gain [G]. Draw 2 cards. Exhaust."
+      },
+      {
+        name: "Curse of the Bell",
+        normal_url: "https://slaythespire.wiki.gg/images/thumb/Curse-CurseOfTheBell.png/150px-Curse-CurseOfTheBell.png",
+        normal_path: "cards\\Curse of the Bell\\normal.png",
+        type: "Curse",
+        rarity: "Special"
+      },
+      {
+        name: "Bash",
+        normal_url: "https://slaythespire.wiki.gg/images/thumb/Red-Bash.png/150px-Red-Bash.png",
+        normal_path: "cards\\Bash\\normal.png",
+        type: "Attack",
+        rarity: "Basic"
+      }
+    ]);
+
+    expect(items).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: "Adrenaline",
+          cardType: "Skill",
+          rarity: "Rare",
+          text: "Gain [G]. Draw 2 cards. Exhaust.",
+          tags: expect.arrayContaining(["silent", "skill", "rare"])
+        }),
+        expect.objectContaining({
+          name: "Curse of the Bell",
+          cardType: "Curse",
+          rarity: "Special",
+          tags: expect.arrayContaining(["curse", "special"])
+        }),
+        expect.objectContaining({
+          name: "Bash",
+          cardType: "Attack",
+          rarity: "Starter",
+          tags: expect.arrayContaining(["ironclad", "attack", "starter"])
+        })
+      ])
+    );
+  });
+
+  it("uses normal and upgraded rules text from manifest entries", () => {
+    const [card] = expandCardCatalog([], [
+      {
+        name: "Bash",
+        normal_url: "https://slaythespire.wiki.gg/images/thumb/Red-Bash.png/150px-Red-Bash.png",
+        normal_path: "cards\\Bash\\normal.png",
+        type: "Attack",
+        rarity: "Starter",
+        text: "Deal 8 damage. Apply 2 Vulnerable.",
+        upgraded_text: "Deal 10 damage. Apply 3 Vulnerable."
+      }
+    ]);
+
+    expect(card).toEqual(
+      expect.objectContaining({
+        name: "Bash",
+        text: "Deal 8 damage. Apply 2 Vulnerable.",
+        upgradedText: "Deal 10 damage. Apply 3 Vulnerable."
+      })
+    );
   });
 });

@@ -1,17 +1,12 @@
 import { useMemo, useState } from "react";
-import {
-  type CardItem,
-  type CatalogFilters,
-  type CatalogItem,
-  catalogItems,
-  filterCatalog,
-  searchCatalog
-} from "./core/catalog";
+import { type CardItem, catalogItems, normalizeName } from "./core/catalog";
 import { type Recommendation, getRunRecommendations } from "./core/recommendations";
 import { type CurrentRunState, parseRunStateJson } from "./core/runState";
 
 type ActiveTab = "wiki" | "run-helper";
-type FilterKey = "ironclad" | "attack" | "cost-1" | "strength";
+type RarityFilter = "All" | CardItem["rarity"];
+type TypeFilter = "All" | CardItem["cardType"];
+type ColorFilter = "All" | CardItem["character"];
 type AnalysisState =
   | { status: "idle"; errors: string[]; warnings: string[]; recommendations: Recommendation[]; run?: CurrentRunState }
   | { status: "error"; errors: string[]; warnings: string[]; recommendations: Recommendation[]; run?: CurrentRunState }
@@ -34,18 +29,17 @@ const defaultRunJson = JSON.stringify(
   2
 );
 
-const filterConfig: Array<{ key: FilterKey; label: string; filters: CatalogFilters }> = [
-  { key: "ironclad", label: "Ironclad", filters: { character: "Ironclad" } },
-  { key: "attack", label: "Attack", filters: { cardType: "Attack" } },
-  { key: "cost-1", label: "Cost 1", filters: { cost: 1 } },
-  { key: "strength", label: "Strength", filters: { tag: "strength" } }
-];
+const cardItems = catalogItems.filter((item): item is CardItem => item.kind === "card");
+const rarityOptions: RarityFilter[] = ["All", "Starter", "Common", "Uncommon", "Rare", "Special", "Curse", "Unknown"];
+const typeOptions: TypeFilter[] = ["All", "Attack", "Skill", "Power", "Status", "Curse", "Unknown"];
+const colorOptions: ColorFilter[] = ["All", "Ironclad", "Silent", "Defect", "Watcher", "Colorless", "Curse"];
 
 function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("wiki");
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeFilters, setActiveFilters] = useState<FilterKey[]>([]);
-  const [selectedItemId, setSelectedItemId] = useState("card-strike");
+  const [rarityFilter, setRarityFilter] = useState<RarityFilter>("All");
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>("All");
+  const [colorFilter, setColorFilter] = useState<ColorFilter>("All");
   const [runJson, setRunJson] = useState(defaultRunJson);
   const [analysis, setAnalysis] = useState<AnalysisState>({
     status: "idle",
@@ -54,24 +48,39 @@ function App() {
     recommendations: []
   });
 
-  const visibleItems = useMemo(() => {
-    const searchedItems = searchCatalog(catalogItems, searchQuery);
+  const visibleCards = useMemo(() => {
+    const normalizedQuery = normalizeName(searchQuery);
 
-    return activeFilters.reduce((items, filterKey) => {
-      const config = filterConfig.find((filter) => filter.key === filterKey);
+    return cardItems.filter((card) => {
+      const searchableText = [getDisplayName(card), card.name, card.text, card.character, card.cardType, card.rarity, ...card.tags]
+        .map(normalizeName)
+        .join(" ");
 
-      return config ? filterCatalog(items, config.filters) : items;
-    }, searchedItems);
-  }, [activeFilters, searchQuery]);
+      if (normalizedQuery && !searchableText.includes(normalizedQuery)) {
+        return false;
+      }
 
-  const selectedItem = visibleItems.find((item) => item.id === selectedItemId) ?? visibleItems[0] ?? catalogItems[0];
+      if (rarityFilter !== "All" && card.rarity !== rarityFilter) {
+        return false;
+      }
 
-  function toggleFilter(filterKey: FilterKey) {
-    setActiveFilters((currentFilters) =>
-      currentFilters.includes(filterKey)
-        ? currentFilters.filter((currentFilter) => currentFilter !== filterKey)
-        : [...currentFilters, filterKey]
-    );
+      if (typeFilter !== "All" && card.cardType !== typeFilter) {
+        return false;
+      }
+
+      if (colorFilter !== "All" && card.character !== colorFilter) {
+        return false;
+      }
+
+      return true;
+    });
+  }, [colorFilter, rarityFilter, searchQuery, typeFilter]);
+
+  function resetFilters() {
+    setSearchQuery("");
+    setRarityFilter("All");
+    setTypeFilter("All");
+    setColorFilter("All");
   }
 
   function analyzeRun() {
@@ -93,7 +102,7 @@ function App() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar" aria-label="Primary">
+      <header className="app-header" aria-label="Primary">
         <div className="brand-block">
           <p className="eyebrow">Slay the Spire</p>
           <h1>Spire Guide</h1>
@@ -119,59 +128,84 @@ function App() {
         </nav>
 
         <div className="sidebar-summary">
-          <span>{catalogItems.length} entries</span>
+          <span>{cardItems.length} cards</span>
           <span>{analysis.recommendations.length} recommendations</span>
         </div>
-      </aside>
+      </header>
 
       <main className="workspace">
         {activeTab === "wiki" ? (
           <section className="wiki-view" aria-label="Wiki catalog">
-            <div className="topbar">
+            <form className="filter-bar" aria-label="Card filters">
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search cards, relics, potions, events"
-                aria-label="Search catalog"
+                placeholder="Search for a card"
+                aria-label="Search for a card"
               />
-              <div className="filter-strip" aria-label="Catalog filters">
-                {filterConfig.map((filter) => (
-                  <button
-                    key={filter.key}
-                    type="button"
-                    className={activeFilters.includes(filter.key) ? "filter-button active" : "filter-button"}
-                    aria-pressed={activeFilters.includes(filter.key)}
-                    onClick={() => toggleFilter(filter.key)}
-                  >
-                    {filter.label}
-                  </button>
-                ))}
-              </div>
-            </div>
 
-            <div className="catalog-layout">
-              <div className="result-list" aria-label="Catalog results">
-                {visibleItems.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={item.id === selectedItem.id ? "result-row active" : "result-row"}
-                    aria-current={item.id === selectedItem.id ? "true" : undefined}
-                    onClick={() => setSelectedItemId(item.id)}
-                  >
-                    <span>
-                      <strong>{item.name}</strong>
-                      <small>{item.text}</small>
-                    </span>
-                    <span className="pill">{item.kind}</span>
-                  </button>
-                ))}
-                {visibleItems.length === 0 ? <p className="empty-state">No entries match the current filters.</p> : null}
-              </div>
+              <label className="select-field">
+                <span>Rarity:</span>
+                <select
+                  value={rarityFilter}
+                  onChange={(event) => setRarityFilter(event.target.value as RarityFilter)}
+                  aria-label="Rarity"
+                >
+                  {rarityOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-              <ItemDetail item={selectedItem} />
-            </div>
+              <label className="select-field">
+                <span>Type:</span>
+                <select
+                  value={typeFilter}
+                  onChange={(event) => setTypeFilter(event.target.value as TypeFilter)}
+                  aria-label="Type"
+                >
+                  {typeOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="select-field">
+                <span>Color:</span>
+                <select
+                  value={colorFilter}
+                  onChange={(event) => setColorFilter(event.target.value as ColorFilter)}
+                  aria-label="Color"
+                >
+                  {colorOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <button type="button" className="reset-button" onClick={resetFilters}>
+                Reset All Filters
+              </button>
+            </form>
+
+            <section className="card-results" aria-label="Card results">
+              {visibleCards.length > 0 ? (
+                <ul aria-label="Card results">
+                  {visibleCards.map((card) => (
+                    <CardRow key={card.id} card={card} />
+                  ))}
+                </ul>
+              ) : (
+                <p className="empty-state">No cards match the current filters.</p>
+              )}
+            </section>
           </section>
         ) : (
           <section className="run-helper-view" aria-label="Run helper">
@@ -221,28 +255,37 @@ function App() {
   );
 }
 
-function ItemDetail({ item }: { item: CatalogItem }) {
-  const meta = getItemMeta(item);
+function CardRow({ card }: { card: CardItem }) {
+  const [showUpgraded, setShowUpgraded] = useState(false);
+  const displayName = getDisplayName(card);
+  const imageSource = showUpgraded && card.images?.upgraded ? card.images.upgraded : card.images?.normal;
+  const rulesText = showUpgraded && card.upgradedText ? card.upgradedText : card.text;
+  const hasUpgrade = Boolean(card.images?.upgraded);
 
   return (
-    <aside className="detail-panel" aria-label="Selected catalog item">
-      <p className="eyebrow">{item.kind}</p>
-      <h2>{item.name}</h2>
-      <p>{item.text}</p>
-      <dl>
-        {meta.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
+    <li>
+      <article className="card-row" aria-label={displayName}>
+        {imageSource ? <img src={imageSource} alt={`${displayName} card art`} className="card-image" /> : null}
+
+        <div className="card-copy">
+          <h2>{displayName}</h2>
+          <p className="card-meta">
+            {card.rarity} - {card.character} - {card.cardType}
+          </p>
+          <p className="card-text">{renderCardText(rulesText)}</p>
+          <div className="card-actions">
+            <button
+              type="button"
+              className={showUpgraded ? "card-toggle active" : "card-toggle"}
+              onClick={() => setShowUpgraded((currentValue) => !currentValue)}
+              disabled={!hasUpgrade}
+            >
+              Upgrade
+            </button>
           </div>
-        ))}
-      </dl>
-      <div className="tag-list">
-        {item.tags.map((tag) => (
-          <span key={tag}>{tag}</span>
-        ))}
-      </div>
-    </aside>
+        </div>
+      </article>
+    </li>
   );
 }
 
@@ -289,25 +332,40 @@ function RunSummary({ run, recommendations }: { run: CurrentRunState; recommenda
   );
 }
 
-function getItemMeta(item: CatalogItem): Array<[string, string | number]> {
-  if (isCardItem(item)) {
-    return [
-      ["Character", item.character],
-      ["Type", item.cardType],
-      ["Cost", item.cost],
-      ["Rarity", item.rarity]
-    ];
+function getDisplayName(card: CardItem): string {
+  if (card.rarity === "Starter" && (card.name === "Defend" || card.name === "Strike")) {
+    return `${card.name} (${card.character})`;
   }
 
-  if (item.kind === "event") {
-    return [["Act", item.act]];
-  }
-
-  return [["Rarity", item.rarity]];
+  return card.name;
 }
 
-function isCardItem(item: CatalogItem): item is CardItem {
-  return item.kind === "card";
+function renderCardText(text: string) {
+  const parts = text.split(" ");
+
+  return parts.map((part, index) => {
+    const suffix = index === parts.length - 1 ? "" : " ";
+
+    if (part.replace(".", "") === "Block") {
+      return (
+        <span key={`${part}-${index}`} className="keyword">
+          Block{part.endsWith(".") ? "." : ""}
+          {suffix}
+        </span>
+      );
+    }
+
+    if (part.replace(".", "") === "Vulnerable") {
+      return (
+        <span key={`${part}-${index}`} className="keyword">
+          Vulnerable{part.endsWith(".") ? "." : ""}
+          {suffix}
+        </span>
+      );
+    }
+
+    return `${part}${suffix}`;
+  });
 }
 
 export default App;

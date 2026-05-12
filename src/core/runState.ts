@@ -38,6 +38,17 @@ type ParsedRunState = {
   availableChoices?: unknown;
 };
 
+type OfficialRunState = {
+  character_chosen?: unknown;
+  floor_reached?: unknown;
+  current_hp_per_floor?: unknown;
+  max_hp_per_floor?: unknown;
+  gold?: unknown;
+  master_deck?: unknown;
+  relics?: unknown;
+  card_choices?: unknown;
+};
+
 export function parseRunStateJson(rawJson: string, catalog: CatalogItem[]): ParseRunStateResult {
   let parsed: unknown;
 
@@ -51,7 +62,7 @@ export function parseRunStateJson(rawJson: string, catalog: CatalogItem[]): Pars
     return { ok: false, errors: ["Run state must be a JSON object."] };
   }
 
-  const run = parsed as ParsedRunState;
+  const run = isOfficialRunState(parsed) ? mapOfficialRunState(parsed) : (parsed as ParsedRunState);
   const errors: string[] = [];
 
   if (!isPlayableCharacter(run.character)) {
@@ -118,6 +129,116 @@ export function parseRunStateJson(rawJson: string, catalog: CatalogItem[]): Pars
       warnings
     }
   };
+}
+
+function isOfficialRunState(value: Record<string, unknown>): value is OfficialRunState {
+  return "character_chosen" in value || "master_deck" in value || "floor_reached" in value;
+}
+
+function mapOfficialRunState(run: OfficialRunState): ParsedRunState {
+  const floor = isNumber(run.floor_reached) ? run.floor_reached : undefined;
+  const latestHp = latestNumber(run.current_hp_per_floor);
+  const latestMaxHp = latestNumber(run.max_hp_per_floor);
+
+  return {
+    character: mapOfficialCharacter(run.character_chosen),
+    act: typeof floor === "number" ? actFromFloor(floor) : undefined,
+    floor,
+    hp: latestHp,
+    maxHp: latestMaxHp,
+    gold: run.gold,
+    deck: normalizeOfficialNameArray(run.master_deck),
+    relics: normalizeOfficialNameArray(run.relics),
+    potions: [],
+    availableChoices: latestCardChoiceNames(run.card_choices)
+  };
+}
+
+function mapOfficialCharacter(value: unknown): Character | undefined {
+  if (typeof value !== "string") {
+    return undefined;
+  }
+
+  const characters: Record<string, Character> = {
+    IRONCLAD: "Ironclad",
+    THE_SILENT: "Silent",
+    SILENT: "Silent",
+    DEFECT: "Defect",
+    WATCHER: "Watcher"
+  };
+
+  return characters[value.toUpperCase()];
+}
+
+function actFromFloor(floor: number): number {
+  if (floor <= 17) {
+    return 1;
+  }
+
+  if (floor <= 34) {
+    return 2;
+  }
+
+  if (floor <= 50) {
+    return 3;
+  }
+
+  return 4;
+}
+
+function latestNumber(value: unknown): number | undefined {
+  if (!Array.isArray(value)) {
+    return undefined;
+  }
+
+  for (let index = value.length - 1; index >= 0; index -= 1) {
+    if (isNumber(value[index])) {
+      return value[index] as number;
+    }
+  }
+
+  return undefined;
+}
+
+function normalizeOfficialNameArray(value: unknown): string[] | undefined {
+  if (!Array.isArray(value) || !value.every((item) => typeof item === "string")) {
+    return undefined;
+  }
+
+  return value.map(normalizeOfficialName);
+}
+
+function latestCardChoiceNames(value: unknown): string[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  const latestChoice = [...value].reverse().find(isCardChoiceRecord);
+
+  if (!latestChoice) {
+    return [];
+  }
+
+  return [
+    latestChoice.picked,
+    ...latestChoice.not_picked.filter((choice): choice is string => typeof choice === "string")
+  ].map(normalizeOfficialName);
+}
+
+function isCardChoiceRecord(value: unknown): value is { picked: string; not_picked: unknown[] } {
+  return (
+    isRecord(value) &&
+    typeof value.picked === "string" &&
+    Array.isArray(value.not_picked)
+  );
+}
+
+function normalizeOfficialName(value: string): string {
+  return value
+    .replace(/\+\d+$/, "")
+    .replace(/_[A-Z]$/, "")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .trim();
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

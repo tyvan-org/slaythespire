@@ -1,6 +1,14 @@
-export type Character = "Ironclad" | "Silent" | "Defect" | "Watcher" | "Colorless";
-export type CardType = "Attack" | "Skill" | "Power";
-export type Rarity = "Basic" | "Common" | "Uncommon" | "Rare" | "Starter";
+import cardImageManifest from "../../cards/manifest.json";
+
+const cardImageUrls = import.meta.glob("../../cards/**/*.png", {
+  eager: true,
+  import: "default",
+  query: "?url"
+}) as Record<string, string>;
+
+export type Character = "Ironclad" | "Silent" | "Defect" | "Watcher" | "Colorless" | "Curse";
+export type CardType = "Attack" | "Skill" | "Power" | "Status" | "Curse" | "Unknown";
+export type Rarity = "Common" | "Uncommon" | "Rare" | "Starter" | "Special" | "Curse" | "Unknown";
 
 type BaseCatalogItem = {
   id: string;
@@ -16,6 +24,11 @@ export type CardItem = BaseCatalogItem & {
   cardType: CardType;
   cost: number;
   rarity: Rarity;
+  upgradedText?: string;
+  images?: {
+    normal: string;
+    upgraded?: string;
+  };
 };
 
 export type RelicItem = BaseCatalogItem & {
@@ -43,7 +56,18 @@ export type CatalogFilters = {
   tag?: string;
 };
 
-export const catalogItems: CatalogItem[] = [
+type CardImageManifestEntry = {
+  name: string;
+  normal_url?: string | null;
+  normal_path: string | null;
+  upgraded_path?: string | null;
+  type?: string | null;
+  rarity?: string | null;
+  text?: string | null;
+  upgraded_text?: string | null;
+};
+
+const baseCatalogItems: CatalogItem[] = [
   {
     id: "card-strike",
     kind: "card",
@@ -160,6 +184,51 @@ export const catalogItems: CatalogItem[] = [
   }
 ];
 
+export const catalogItems: CatalogItem[] = applyCardImages(expandCardCatalog(baseCatalogItems, cardImageManifest), cardImageManifest);
+
+export function expandCardCatalog(items: CatalogItem[], manifest: readonly CardImageManifestEntry[]): CatalogItem[] {
+  const existingCardImageKeys = new Set(
+    items.filter(isCardItem).map((item) => normalizeName(`${item.name} (${item.character})`))
+  );
+  const existingNames = new Set(items.map((item) => normalizeName(item.name)));
+  const manifestCards = manifest
+    .filter((entry) => entry.normal_path)
+    .filter((entry) => !existingNames.has(normalizeName(entry.name)) && !existingCardImageKeys.has(normalizeName(entry.name)))
+    .map(manifestEntryToCard);
+
+  return [...items, ...manifestCards];
+}
+
+export function applyCardImages(
+  items: CatalogItem[],
+  manifest: readonly CardImageManifestEntry[],
+  imageUrlMap: Record<string, string> = cardImageUrls
+): CatalogItem[] {
+  const imageEntriesByName = new Map(manifest.map((entry) => [normalizeName(entry.name), entry]));
+
+  return items.map((item) => {
+    if (!isCardItem(item)) {
+      return item;
+    }
+
+    const imageEntry = findCardImageEntry(item, imageEntriesByName);
+
+    if (!imageEntry?.normal_path) {
+      return item;
+    }
+
+    return {
+      ...item,
+      text: imageEntry.text ?? item.text,
+      upgradedText: imageEntry.upgraded_text ?? item.upgradedText,
+      images: {
+        normal: toCardImageUrl(imageEntry.normal_path, imageUrlMap),
+        upgraded: imageEntry.upgraded_path ? toCardImageUrl(imageEntry.upgraded_path, imageUrlMap) : undefined
+      }
+    };
+  });
+}
+
 export function normalizeName(value: string): string {
   return value.trim().toLowerCase().replace(/\s+/g, " ");
 }
@@ -210,6 +279,81 @@ export function filterCatalog(items: CatalogItem[], filters: CatalogFilters): Ca
 
 function isCardItem(item: CatalogItem): item is CardItem {
   return item.kind === "card";
+}
+
+function findCardImageEntry(
+  item: CardItem,
+  imageEntriesByName: Map<string, CardImageManifestEntry>
+): CardImageManifestEntry | undefined {
+  return imageEntriesByName.get(normalizeName(item.name)) ?? imageEntriesByName.get(normalizeName(`${item.name} (${item.character})`));
+}
+
+function toCardImageUrl(path: string, imageUrlMap: Record<string, string>): string {
+  const normalizedPath = path.replace(/\\/g, "/");
+
+  return imageUrlMap[`../../${normalizedPath}`] ?? `/${normalizedPath}`;
+}
+
+function manifestEntryToCard(entry: CardImageManifestEntry): CardItem {
+  const character = getCharacterFromImageUrl(entry.normal_url);
+  const cardType = toCardType(entry.type) ?? (character === "Curse" ? "Curse" : isStatusCard(entry.name) ? "Status" : "Unknown");
+  const rarity = toRarity(entry.rarity) ?? "Unknown";
+
+  return {
+    id: `card-${slugify(entry.name)}`,
+    kind: "card",
+    name: entry.name,
+    text: entry.text ?? "Card details are available from the wiki image.",
+    tags: [character.toLowerCase(), cardType.toLowerCase(), rarity.toLowerCase()],
+    character,
+    cardType,
+    cost: -1,
+    rarity,
+    upgradedText: entry.upgraded_text ?? undefined
+  };
+}
+
+function getCharacterFromImageUrl(url?: string | null): Character {
+  const colorPrefix = url?.match(/\/thumb\/([^-/]+)-/)?.[1];
+
+  switch (colorPrefix) {
+    case "Red":
+      return "Ironclad";
+    case "Green":
+      return "Silent";
+    case "Blue":
+      return "Defect";
+    case "Purple":
+      return "Watcher";
+    case "Curse":
+      return "Curse";
+    default:
+      return "Colorless";
+  }
+}
+
+function isStatusCard(name: string): boolean {
+  return ["Dazed", "Slimed", "Void", "Wound"].includes(name);
+}
+
+function toCardType(value?: string | null): CardType | undefined {
+  return isOneOf(value, ["Attack", "Skill", "Power", "Status", "Curse", "Unknown"]);
+}
+
+function toRarity(value?: string | null): Rarity | undefined {
+  if (value === "Basic") {
+    return "Starter";
+  }
+
+  return isOneOf(value, ["Common", "Uncommon", "Rare", "Starter", "Special", "Curse", "Unknown"]);
+}
+
+function isOneOf<T extends string>(value: string | null | undefined, options: readonly T[]): T | undefined {
+  return options.find((option) => option === value);
+}
+
+function slugify(value: string): string {
+  return normalizeName(value).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 function searchableValues(item: CatalogItem): string[] {

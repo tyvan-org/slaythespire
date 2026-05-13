@@ -1,0 +1,3061 @@
+[
+  {
+    "id": "relic-accursed",
+    "kind": "relic",
+    "name": "Accursed",
+    "text": "Whenever you defeat a Boss, obtain 2 random Curses.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Accursed.png/80px-Accursed.png?aa764b",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-akabeko",
+    "kind": "relic",
+    "name": "Akabeko",
+    "text": "Your first Attack each combat deals 8 additional damage",
+    "flavorText": "Muuu~",
+    "tags": [
+      "common",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Akabeko",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Akabeko.png/80px-Akabeko.png?7b1267",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-anchor",
+    "kind": "relic",
+    "name": "Anchor",
+    "text": "Start each combat with 10 Block.",
+    "flavorText": "Holding this miniature trinket, you feel heavier and more stable.",
+    "tags": [
+      "common",
+      "any",
+      "block"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Anchor",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Anchor.png/80px-Anchor.png?482b65",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-ancient-augmentation",
+    "kind": "relic",
+    "name": "Ancient Augmentation",
+    "text": "Enemies start combat with 1 Artifact, 10 Plated Armor, and 10 Regenerate.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any",
+      "artifact"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/AncientAugmentation.png/80px-AncientAugmentation.png?e29c14",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-ancient-tea-set",
+    "kind": "relic",
+    "name": "Ancient Tea Set",
+    "text": "Whenever you enter a Rest Site, start the next combat with 2 extra Energy.",
+    "flavorText": "The key to a refreshing night's rest.",
+    "tags": [
+      "common",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ancient_Tea_Set",
+    "image": "https://slaythespire.wiki.gg/images/thumb/AncientTeaSet.png/80px-AncientTeaSet.png?4ca779",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-art-of-war",
+    "kind": "relic",
+    "name": "Art of War",
+    "text": "If you do not play any Attacks during your turn, gain an additional Energy next turn.",
+    "flavorText": "This ancient manuscript contains wisdom from a past age.",
+    "tags": [
+      "common",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Art_of_War",
+    "image": "https://slaythespire.wiki.gg/images/thumb/ArtofWar.png/80px-ArtofWar.png?4a70c5",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-astrolabe",
+    "kind": "relic",
+    "name": "Astrolabe",
+    "text": "Upon pickup, Transform 3 cards, then Upgrade them.",
+    "flavorText": "A tool to glean invaluable knowledge from the stars.",
+    "tags": [
+      "boss",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Astrolabe",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Astrolabe.png/80px-Astrolabe.png?99667a",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-bag-of-marbles",
+    "kind": "relic",
+    "name": "Bag of Marbles",
+    "text": "At the start of each combat, apply 1 Vulnerable to ALL enemies.",
+    "flavorText": "A once popular toy in the City. Useful for throwing enemies off balance.",
+    "tags": [
+      "common",
+      "any",
+      "vulnerable"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Bag_of_Marbles",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BagofMarbles.png/80px-BagofMarbles.png?731ec4",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-bag-of-preparation",
+    "kind": "relic",
+    "name": "Bag of Preparation",
+    "text": "At the start of each combat, draw 2 additional cards.",
+    "flavorText": "Oversized adventurer's pack. Has many pockets and straps.",
+    "tags": [
+      "common",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Bag_of_Preparation",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BagofPreparation.png/80px-BagofPreparation.png?9d3fc5",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-bird-faced-urn",
+    "kind": "relic",
+    "name": "Bird-Faced Urn",
+    "text": "Whenever you play a Power card, heal 2 HP.",
+    "flavorText": "This urn shows the crow god Mazaleth looking mischievous.",
+    "tags": [
+      "rare",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Bird-Faced_Urn",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BirdFacedUrn.png/80px-BirdFacedUrn.png?b67a14",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-black-blood",
+    "kind": "relic",
+    "name": "Black Blood",
+    "text": "Replaces Burning Blood. At the end of combat, heal 12 HP.",
+    "flavorText": "The rage grows darker.",
+    "tags": [
+      "boss",
+      "ironclad",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Black_Blood",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BlackBlood.png/80px-BlackBlood.png?e604f3",
+    "rarity": "Boss",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-black-star",
+    "kind": "relic",
+    "name": "Black Star",
+    "text": "Elites now drop an additional relic when defeated.",
+    "flavorText": "Originally discovered in the town of the serpent, aside a solitary candle.",
+    "tags": [
+      "boss",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Black_Star",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BlackStar.png/80px-BlackStar.png?3767be",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-blood-vial",
+    "kind": "relic",
+    "name": "Blood Vial",
+    "text": "At the start of each combat, heal 2 HP.",
+    "flavorText": "A vial containing the blood of a pure and elder vampire.",
+    "tags": [
+      "common",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Blood_Vial",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BloodVial.png/80px-BloodVial.png?da111b",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-bloody-idol",
+    "kind": "relic",
+    "name": "Bloody Idol",
+    "text": "Whenever you gain Gold, heal 5 HP.",
+    "flavorText": "The idol now weeps a constant stream of blood.",
+    "tags": [
+      "event",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Bloody_Idol",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BloodyIdol.png/80px-BloodyIdol.png?64e232",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-blue-candle",
+    "kind": "relic",
+    "name": "Blue Candle",
+    "text": "Unplayable Curse cards can now be played. Whenever you play a Curse, lose 1 HP and Exhaust it.",
+    "flavorText": "The flame ignites when shrouded in darkness.",
+    "tags": [
+      "uncommon",
+      "any",
+      "healing",
+      "exhaust"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Blue_Candle",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BlueCandle.png/80px-BlueCandle.png?f5dce2",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-bottled-flame",
+    "kind": "relic",
+    "name": "Bottled Flame",
+    "text": "Upon pickup, choose an Attack card. At the start of each combat, this card will be in your hand.",
+    "flavorText": "Inside the bottle resides a flame that eternally burns.",
+    "tags": [
+      "uncommon",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Bottled_Flame",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BottledFlame.png/80px-BottledFlame.png?c71103",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-bottled-lightning",
+    "kind": "relic",
+    "name": "Bottled Lightning",
+    "text": "Upon pickup, choose a Skill card. At the start of each combat, this card will be in your hand.",
+    "flavorText": "Peering into the swirling maelstrom, you see a part of yourself staring back.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Bottled_Lightning",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BottledLightning.png/80px-BottledLightning.png?fc670e",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-bottled-tornado",
+    "kind": "relic",
+    "name": "Bottled Tornado",
+    "text": "Upon pickup, choose a Power card. At the start of each combat, this card will be in your hand.",
+    "flavorText": "The bottle gently hums and whirs.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Bottled_Tornado",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BottledTornado.png/80px-BottledTornado.png?7da271",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-brimstone",
+    "kind": "relic",
+    "name": "Brimstone",
+    "text": "At the start of your turn, gain 2 Strength and ALL enemies gain 1 Strength.",
+    "flavorText": "Emanates an infernal heat.",
+    "tags": [
+      "shop",
+      "ironclad",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Brimstone",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Brimstone.png/80px-Brimstone.png?1789d0",
+    "rarity": "Shop",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-bronze-scales",
+    "kind": "relic",
+    "name": "Bronze Scales",
+    "text": "Start each combat with 3 Thorns.",
+    "flavorText": "The sharp scales of the Guardian. Rearranges itself to protect its user.",
+    "tags": [
+      "common",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Bronze_Scales",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BronzeScales.png/80px-BronzeScales.png?855621",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-burning-blood",
+    "kind": "relic",
+    "name": "Burning Blood",
+    "text": "At the end of combat, heal 6 HP.",
+    "flavorText": "Your body's own blood burns with an undying rage.",
+    "tags": [
+      "starter",
+      "ironclad",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Burning_Blood",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BurningBlood.png/80px-BurningBlood.png?8523b5",
+    "rarity": "Starter",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-busted-crown",
+    "kind": "relic",
+    "name": "Busted Crown",
+    "text": "Gain 1 Energy at the start of your turn. Future card rewards have 2 less cards to choose from.",
+    "flavorText": "The Champ's crown... or a pale imitation?",
+    "tags": [
+      "boss",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Busted_Crown",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BustedCrown.png/80px-BustedCrown.png?9d5215",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-calipers",
+    "kind": "relic",
+    "name": "Calipers",
+    "text": "At the start of your turn, lose 15 Block rather than all of your Block.",
+    "flavorText": "\"Mechanical precision leads to greatness\" - The Architect",
+    "tags": [
+      "rare",
+      "any",
+      "block"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Calipers",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Calipers.png/80px-Calipers.png?8c6512",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-calling-bell",
+    "kind": "relic",
+    "name": "Calling Bell",
+    "text": "Upon pickup, obtain a unique Curse and 3 relics.",
+    "flavorText": "This dark iron bell rang 3 times when you found it, but now stays silent.",
+    "tags": [
+      "boss",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Calling_Bell",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CallingBell.png/80px-CallingBell.png?a7f75c",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-captain-s-wheel",
+    "kind": "relic",
+    "name": "Captain's Wheel",
+    "text": "At the start of your 3rd turn, gain 18 Block.",
+    "flavorText": "Wooden trinket carved with delicate precision. A name is carved into it but the language is foreign.",
+    "tags": [
+      "rare",
+      "any",
+      "block"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Captain%27s_Wheel",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CaptainsWheel.png/80px-CaptainsWheel.png?fe5f81",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-cauldron",
+    "kind": "relic",
+    "name": "Cauldron",
+    "text": "When obtained, brews 5 random potions.",
+    "flavorText": "The Merchant is actually a rather skilled potion brewer. Buy 4 get 1 free.",
+    "tags": [
+      "shop",
+      "any",
+      "potion"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Cauldron",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Cauldron.png/80px-Cauldron.png?20897a",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-centennial-puzzle",
+    "kind": "relic",
+    "name": "Centennial Puzzle",
+    "text": "The first time you lose HP each combat, draw 3 cards.",
+    "flavorText": "Upon solving the puzzle you feel a powerful warmth in your chest.",
+    "tags": [
+      "common",
+      "any",
+      "draw",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Centennial_Puzzle",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CentennialPuzzle.png/80px-CentennialPuzzle.png?233df9",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-ceramic-fish",
+    "kind": "relic",
+    "name": "Ceramic Fish",
+    "text": "Whenever you add a card to your deck, gain 9 Gold.",
+    "flavorText": "Meticulously painted, these fish were revered to bring great fortune.",
+    "tags": [
+      "common",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ceramic_Fish",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CeramicFish.png/80px-CeramicFish.png?dc54db",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-champion-belt",
+    "kind": "relic",
+    "name": "Champion Belt",
+    "text": "Whenever you apply Vulnerable, also apply 1 Weak.",
+    "flavorText": "Only the greatest may wear this belt.",
+    "tags": [
+      "rare",
+      "ironclad",
+      "weak",
+      "vulnerable"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Champion_Belt",
+    "image": "https://slaythespire.wiki.gg/images/thumb/ChampionBelt.png/80px-ChampionBelt.png?cd2e0b",
+    "rarity": "Rare",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-charon-s-ashes",
+    "kind": "relic",
+    "name": "Charon's Ashes",
+    "text": "Whenever you Exhaust a card, deal 3 damage to ALL enemies.",
+    "flavorText": "Charon was said to be the god of rebirth, eternally dying and reviving in a burst of flame.",
+    "tags": [
+      "rare",
+      "ironclad",
+      "damage",
+      "exhaust"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Charon%27s_Ashes",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CharonsAshes.png/80px-CharonsAshes.png?33a78a",
+    "rarity": "Rare",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-chemical-x",
+    "kind": "relic",
+    "name": "Chemical X",
+    "text": "The effects of your cost X cards are increased by 2.",
+    "flavorText": "WARNING: Do not combine with sugar, spice, and everything nice.",
+    "tags": [
+      "shop",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Chemical_X",
+    "image": "https://slaythespire.wiki.gg/images/thumb/ChemicalX.png/80px-ChemicalX.png?34d663",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-circlet",
+    "kind": "relic",
+    "name": "Circlet",
+    "text": "Collect as many as you can.",
+    "flavorText": "You ran out of relics to find. Impressive!",
+    "tags": [
+      "special",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Circlet",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Circlet.png/80px-Circlet.png?b23779",
+    "rarity": "Special",
+    "character": "Any"
+  },
+  {
+    "id": "relic-cloak-clasp",
+    "kind": "relic",
+    "name": "Cloak Clasp",
+    "text": "At the end of your turn, gain 1 Block for each card in your hand.",
+    "flavorText": "A simple but sturdy design.",
+    "tags": [
+      "rare",
+      "watcher",
+      "block"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Cloak_Clasp",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CloakClasp.png/80px-CloakClasp.png?a0a79b",
+    "rarity": "Rare",
+    "character": "Watcher"
+  },
+  {
+    "id": "relic-clockwork-souvenir",
+    "kind": "relic",
+    "name": "Clockwork Souvenir",
+    "text": "Start each combat with 1 Artifact.",
+    "flavorText": "So many intricate gears.",
+    "tags": [
+      "shop",
+      "any",
+      "artifact"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Clockwork_Souvenir",
+    "image": "https://slaythespire.wiki.gg/images/thumb/ClockworkSouvenir.png/80px-ClockworkSouvenir.png?8a3c8b",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-coffee-dripper",
+    "kind": "relic",
+    "name": "Coffee Dripper",
+    "text": "Gain 1 Energy at the start of your turn. You can no longer Rest at Rest Sites.",
+    "flavorText": "\"Yes, another cup please. Back to work. Back to work!\" - The Architect",
+    "tags": [
+      "boss",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Coffee_Dripper",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CoffeeDripper.png/80px-CoffeeDripper.png?81b838",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-cracked-core",
+    "kind": "relic",
+    "name": "Cracked Core",
+    "text": "At the start of each combat, Channel 1 Lightning.",
+    "flavorText": "The mysterious life force which powers the Automatons within the Spire. It appears to be cracked.",
+    "tags": [
+      "starter",
+      "defect"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Cracked_Core",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CrackedCore.png/80px-CrackedCore.png?ede094",
+    "rarity": "Starter",
+    "character": "Defect"
+  },
+  {
+    "id": "relic-cultist-headpiece",
+    "kind": "relic",
+    "name": "Cultist Headpiece",
+    "text": "You feel more talkative.",
+    "flavorText": "Part of the Flock!",
+    "tags": [
+      "event",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Cultist_Headpiece",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CultistMask.png/80px-CultistMask.png?645aa5",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-cursed-key",
+    "kind": "relic",
+    "name": "Cursed Key",
+    "text": "Gain 1 Energy at the start of your turn. Whenever you open a non-Boss chest, obtain a Curse.",
+    "flavorText": "You can feel the malicious energy emanating from the key. Power comes at a price.",
+    "tags": [
+      "boss",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Cursed_Key",
+    "image": "https://slaythespire.wiki.gg/images/thumb/CursedKey.png/80px-CursedKey.png?d408d3",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-damaru",
+    "kind": "relic",
+    "name": "Damaru",
+    "text": "At the start of your turn, gain 1 Mantra.",
+    "flavorText": "The sound of the small drum keeps your mind awake, revealing a path forward.",
+    "tags": [
+      "common",
+      "watcher"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Damaru",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Damaru.png/80px-Damaru.png?f61b25",
+    "rarity": "Common",
+    "character": "Watcher"
+  },
+  {
+    "id": "relic-darkstone-periapt",
+    "kind": "relic",
+    "name": "Darkstone Periapt",
+    "text": "Whenever you obtain a Curse, increase your Max HP by 6",
+    "flavorText": "The stone draws power from dark energy, converting it into vitality for the wearer.",
+    "tags": [
+      "uncommon",
+      "any",
+      "energy",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Darkstone_Periapt",
+    "image": "https://slaythespire.wiki.gg/images/thumb/DarkstonePeriapt.png/80px-DarkstonePeriapt.png?57fd9a",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-data-disk",
+    "kind": "relic",
+    "name": "Data Disk",
+    "text": "Start each combat with 1 Focus.",
+    "flavorText": "This disk contains precious data on birds and snakes.",
+    "tags": [
+      "common",
+      "defect",
+      "focus"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Data_Disk",
+    "image": "https://slaythespire.wiki.gg/images/thumb/DataDisk.png/80px-DataDisk.png?52f6e1",
+    "rarity": "Common",
+    "character": "Defect"
+  },
+  {
+    "id": "relic-dead-branch",
+    "kind": "relic",
+    "name": "Dead Branch",
+    "text": "Whenever you Exhaust a card, add a random card to your hand.",
+    "flavorText": "The branch of a tree from a forgotten era.",
+    "tags": [
+      "rare",
+      "any",
+      "card-generation",
+      "exhaust"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Dead_Branch",
+    "image": "https://slaythespire.wiki.gg/images/thumb/DeadBranch.png/80px-DeadBranch.png?b0e6b0",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-dolly-s-mirror",
+    "kind": "relic",
+    "name": "Dolly's Mirror",
+    "text": "Upon pickup, obtain an additional copy of a card in your deck.",
+    "flavorText": "I look funny in this.",
+    "tags": [
+      "shop",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Dolly%27s_Mirror",
+    "image": "https://slaythespire.wiki.gg/images/thumb/DollysMirror.png/80px-DollysMirror.png?dfce06",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-dream-catcher",
+    "kind": "relic",
+    "name": "Dream Catcher",
+    "text": "Whenever you Rest, you may add a card to your deck.",
+    "flavorText": "The northern tribes would often use dream catchers at night, believing they led to self improvement.",
+    "tags": [
+      "common",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Dream_Catcher",
+    "image": "https://slaythespire.wiki.gg/images/thumb/DreamCatcher.png/80px-DreamCatcher.png?e02803",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-du-vu-doll",
+    "kind": "relic",
+    "name": "Du-Vu Doll",
+    "text": "For each Curse in your deck, start each combat with 1 Strength.",
+    "flavorText": "A doll devised to gain strength from malicious energy.",
+    "tags": [
+      "rare",
+      "any",
+      "energy",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Du-Vu_Doll",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Du-VuDoll.png/80px-Du-VuDoll.png?1f9346",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-duality",
+    "kind": "relic",
+    "name": "Duality",
+    "text": "Whenever you play an Attack, gain 1 temporary Dexterity.",
+    "flavorText": "\"And the sun was extinguished forever, as if curtains fell before it.\" - Zoroth",
+    "tags": [
+      "uncommon",
+      "watcher",
+      "damage",
+      "dexterity"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Duality",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Duality.png/80px-Duality.png?91f1da",
+    "rarity": "Uncommon",
+    "character": "Watcher"
+  },
+  {
+    "id": "relic-ectoplasm",
+    "kind": "relic",
+    "name": "Ectoplasm",
+    "text": "Gain 1 Energy at the start of your turn. You can no longer gain Gold.",
+    "flavorText": "This blob of slime and energy seems to pulse with life.",
+    "tags": [
+      "boss",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ectoplasm",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Ectoplasm.png/80px-Ectoplasm.png?254170",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-emotion-chip",
+    "kind": "relic",
+    "name": "Emotion Chip",
+    "text": "If you lost HP during the previous turn, trigger the passive ability of all Orbs at the start of your turn.",
+    "flavorText": "...<3...?",
+    "tags": [
+      "rare",
+      "defect",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Emotion_Chip",
+    "image": "https://slaythespire.wiki.gg/images/thumb/EmotionChip.png/80px-EmotionChip.png?1dd596",
+    "rarity": "Rare",
+    "character": "Defect"
+  },
+  {
+    "id": "relic-empty-cage",
+    "kind": "relic",
+    "name": "Empty Cage",
+    "text": "Upon pickup, remove 2 cards from your deck.",
+    "flavorText": "\"How unusual to cage that which you worship.\" - Ranwid",
+    "tags": [
+      "boss",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Empty_Cage",
+    "image": "https://slaythespire.wiki.gg/images/thumb/EmptyCage.png/80px-EmptyCage.png?739b6e",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-enchiridion",
+    "kind": "relic",
+    "name": "Enchiridion",
+    "text": "At the start of each combat, add a random Power card into your hand. It costs 0 for that turn.",
+    "flavorText": "The legendary journal of an ancient lich.",
+    "tags": [
+      "event",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Enchiridion",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Enchiridion.png/80px-Enchiridion.png?8b3fd7",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-eternal-feather",
+    "kind": "relic",
+    "name": "Eternal Feather",
+    "text": "For every 5 cards in your deck, heal 3 HP whenever you enter a Rest Site.",
+    "flavorText": "This feather appears to be completely indestructible. What bird does this possibly come from?",
+    "tags": [
+      "uncommon",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Eternal_Feather",
+    "image": "https://slaythespire.wiki.gg/images/thumb/EternalFeather.png/80px-EternalFeather.png?f2ee40",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-face-of-cleric",
+    "kind": "relic",
+    "name": "Face of Cleric",
+    "text": "At the end of combat, raise your Max HP by 1.",
+    "flavorText": "Everyone loves Cleric.",
+    "tags": [
+      "event",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Face_of_Cleric",
+    "image": "https://slaythespire.wiki.gg/images/thumb/FaceOfCleric.png/80px-FaceOfCleric.png?2f35e5",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-fossilized-helix",
+    "kind": "relic",
+    "name": "Fossilized Helix",
+    "text": "Prevent the first time you would lose HP in combat.",
+    "flavorText": "Seemingly indestructible, you wonder what kind of creature this belonged to.",
+    "tags": [
+      "rare",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Fossilized_Helix",
+    "image": "https://slaythespire.wiki.gg/images/thumb/FossilizedHelix.png/80px-FossilizedHelix.png?3b5217",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-frozen-core",
+    "kind": "relic",
+    "name": "Frozen Core",
+    "text": "Replaces Cracked Core. If you end your turn with any empty Orb slots, Channel 1 Frost.",
+    "flavorText": "The crack in your core has been filled with a pulsating cold energy.",
+    "tags": [
+      "boss",
+      "defect",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Frozen_Core",
+    "image": "https://slaythespire.wiki.gg/images/thumb/FrozenCore.png/80px-FrozenCore.png?d50abb",
+    "rarity": "Boss",
+    "character": "Defect"
+  },
+  {
+    "id": "relic-frozen-egg",
+    "kind": "relic",
+    "name": "Frozen Egg",
+    "text": "Whenever you add a Power card to your deck, Upgrade it.",
+    "flavorText": "The egg lies inert and frozen, never to hatch.",
+    "tags": [
+      "uncommon",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Frozen_Egg",
+    "image": "https://slaythespire.wiki.gg/images/thumb/FrozenEgg2.png/80px-FrozenEgg2.png?3f3220",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-frozen-eye",
+    "kind": "relic",
+    "name": "Frozen Eye",
+    "text": "When viewing your Draw Pile, the cards are now shown in order.",
+    "flavorText": "Staring into the eye, you see a glimpse of your future.",
+    "tags": [
+      "shop",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Frozen_Eye",
+    "image": "https://slaythespire.wiki.gg/images/thumb/FrozenEye.png/80px-FrozenEye.png?a2b85c",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-fusion-hammer",
+    "kind": "relic",
+    "name": "Fusion Hammer",
+    "text": "Gain 1 Energy at the start of your turn. You can no longer Smith at Rest Sites.",
+    "flavorText": "Once wielded, the owner can never let go.",
+    "tags": [
+      "boss",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Fusion_Hammer",
+    "image": "https://slaythespire.wiki.gg/images/thumb/FusionHammer.png/80px-FusionHammer.png?e0e3b2",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-gambling-chip",
+    "kind": "relic",
+    "name": "Gambling Chip",
+    "text": "At the start of each combat, discard any number of cards, then draw that many cards.",
+    "flavorText": "You can see a small inscription on one side. It reads: \"Bear's Lucky Chip!\"",
+    "tags": [
+      "rare",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Gambling_Chip",
+    "image": "https://slaythespire.wiki.gg/images/thumb/GamblingChip.png/80px-GamblingChip.png?61381e",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-ginger",
+    "kind": "relic",
+    "name": "Ginger",
+    "text": "You can no longer become Weakened.",
+    "flavorText": "A potent tool in many tonics.",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ginger",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Ginger.png/80px-Ginger.png?f09682",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-girya",
+    "kind": "relic",
+    "name": "Girya",
+    "text": "You can now gain Strength at Rest Sites (up to 3 times).",
+    "flavorText": "This Girya is unfathomably heavy. You could train with this to get significantly stronger.",
+    "tags": [
+      "rare",
+      "any",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Girya",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Girya.png/80px-Girya.png?44e44f",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-gold-plated-cables",
+    "kind": "relic",
+    "name": "Gold-Plated Cables",
+    "text": "Your rightmost Orb triggers its passive an additional time.",
+    "flavorText": "\"Interesting! Even automatons are affected by placebo.\" - Ranwid",
+    "tags": [
+      "uncommon",
+      "defect"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Gold-Plated_Cables",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Cables.png/80px-Cables.png?7c74d9",
+    "rarity": "Uncommon",
+    "character": "Defect"
+  },
+  {
+    "id": "relic-golden-eye",
+    "kind": "relic",
+    "name": "Golden Eye",
+    "text": "Whenever you Scry, Scry 2 additional cards.",
+    "flavorText": "See into the minds of those nearby, predicting their future moves.",
+    "tags": [
+      "rare",
+      "watcher",
+      "scry"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Golden_Eye",
+    "image": "https://slaythespire.wiki.gg/images/thumb/GoldenEye.png/80px-GoldenEye.png?e99701",
+    "rarity": "Rare",
+    "character": "Watcher"
+  },
+  {
+    "id": "relic-golden-idol",
+    "kind": "relic",
+    "name": "Golden Idol",
+    "text": "Enemies drop 25% more Gold.",
+    "flavorText": "Made of solid gold, you feel richer just holding it.",
+    "tags": [
+      "event",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Golden_Idol_(Relic)",
+    "image": "https://slaythespire.wiki.gg/images/thumb/GoldenIdol.png/80px-GoldenIdol.png?362b60",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-gremlin-horn",
+    "kind": "relic",
+    "name": "Gremlin Horn",
+    "text": "Whenever an enemy dies, gain 1 Energy and draw 1 card.",
+    "flavorText": "\"Gremlin Nobs are capable of growing until the day they die. Remarkable.\" - Ranwid",
+    "tags": [
+      "uncommon",
+      "any",
+      "draw",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Gremlin_Horn",
+    "image": "https://slaythespire.wiki.gg/images/thumb/GremlinHorn.png/80px-GremlinHorn.png?ff7334",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-gremlin-visage",
+    "kind": "relic",
+    "name": "Gremlin Visage",
+    "text": "Start each combat with 1 Weak.",
+    "flavorText": "Time to run.",
+    "tags": [
+      "event",
+      "any",
+      "weak"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Gremlin_Visage",
+    "image": "https://slaythespire.wiki.gg/images/thumb/GremlinMask.png/80px-GremlinMask.png?176700",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-grotesque-trophy",
+    "kind": "relic",
+    "name": "Grotesque Trophy",
+    "text": "Upon pickup, obtain 3 Prides.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/GrotesqueTrophy.png/80px-GrotesqueTrophy.png?f6c6a5",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-hand-drill",
+    "kind": "relic",
+    "name": "Hand Drill",
+    "text": "Whenever you break an enemy's Block, apply 2 Vulnerable.",
+    "flavorText": "Spirals are dangerous.",
+    "tags": [
+      "shop",
+      "any",
+      "block",
+      "vulnerable"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Hand_Drill",
+    "image": "https://slaythespire.wiki.gg/images/thumb/HandDrill.png/80px-HandDrill.png?99b253",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-happy-flower",
+    "kind": "relic",
+    "name": "Happy Flower",
+    "text": "Every 3 turns, gain 1 Energy.",
+    "flavorText": "This unceasingly joyous plant is a popular novelty item among nobles.",
+    "tags": [
+      "common",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Happy_Flower",
+    "image": "https://slaythespire.wiki.gg/images/thumb/HappyFlower.png/80px-HappyFlower.png?9b9c9b",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-hauntings",
+    "kind": "relic",
+    "name": "Hauntings",
+    "text": "Enemies start combat with 1 Intangible.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Hauntings.png/80px-Hauntings.png?75fb85",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-holy-water",
+    "kind": "relic",
+    "name": "Holy Water",
+    "text": "Replaces Pure Water. At the start of each combat, add 3 Miracles into your hand.",
+    "flavorText": "Collected from a time before the Spire.",
+    "tags": [
+      "boss",
+      "watcher"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Holy_Water",
+    "image": "https://slaythespire.wiki.gg/images/thumb/HolyWater.png/80px-HolyWater.png?fe5d62",
+    "rarity": "Boss",
+    "character": "Watcher"
+  },
+  {
+    "id": "relic-horn-cleat",
+    "kind": "relic",
+    "name": "Horn Cleat",
+    "text": "At the start of your 2nd turn, gain 14 Block.",
+    "flavorText": "Pleasant to hold in the hand. What was it for?",
+    "tags": [
+      "uncommon",
+      "any",
+      "block"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Horn_Cleat",
+    "image": "https://slaythespire.wiki.gg/images/thumb/HornCleat.png/80px-HornCleat.png?645d88",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-hovering-kite",
+    "kind": "relic",
+    "name": "Hovering Kite",
+    "text": "The first time you discard a card each turn, gain 1 Energy.",
+    "flavorText": "The Kite floats around you in battle, propelled by a mysterious force.",
+    "tags": [
+      "boss",
+      "silent",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Hovering_Kite",
+    "image": "https://slaythespire.wiki.gg/images/thumb/HoveringKite.png/80px-HoveringKite.png?8e4418",
+    "rarity": "Boss",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-ice-cream",
+    "kind": "relic",
+    "name": "Ice Cream",
+    "text": "Energy is now conserved between turns.",
+    "flavorText": "Delicious!",
+    "tags": [
+      "rare",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ice_Cream",
+    "image": "https://slaythespire.wiki.gg/images/thumb/IceCream.png/80px-IceCream.png?80b2a4",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-incense-burner",
+    "kind": "relic",
+    "name": "Incense Burner",
+    "text": "Every 6 turns, gain 1 Intangible.",
+    "flavorText": "The smoke imbues its owner with the spirit of the burned.",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Incense_Burner",
+    "image": "https://slaythespire.wiki.gg/images/thumb/IncenseBurner.png/80px-IncenseBurner.png?1350c5",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-ink-bottle",
+    "kind": "relic",
+    "name": "Ink Bottle",
+    "text": "Whenever you play 10 cards, draw 1 card.",
+    "flavorText": "Once exhausted, appears to refill itself in a different color.",
+    "tags": [
+      "uncommon",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ink_Bottle",
+    "image": "https://slaythespire.wiki.gg/images/thumb/InkBottle.png/80px-InkBottle.png?5f16bb",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-inserter",
+    "kind": "relic",
+    "name": "Inserter",
+    "text": "Every 2 turns, gain 1 Orb slot.",
+    "flavorText": "Push. Pull. Stack. Repeat.",
+    "tags": [
+      "boss",
+      "defect"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Inserter",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Inserter.png/80px-Inserter.png?793590",
+    "rarity": "Boss",
+    "character": "Defect"
+  },
+  {
+    "id": "relic-juzu-bracelet",
+    "kind": "relic",
+    "name": "Juzu Bracelet",
+    "text": "Regular enemy combats are no longer encountered in? rooms.",
+    "flavorText": "A ward against the unknown.",
+    "tags": [
+      "common",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Juzu_Bracelet",
+    "image": "https://slaythespire.wiki.gg/images/thumb/JuzuBracelet.png/80px-JuzuBracelet.png?3ebfdf",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-kunai",
+    "kind": "relic",
+    "name": "Kunai",
+    "text": "Every time you play 3 Attacks in a single turn, gain 1 Dexterity",
+    "flavorText": "A blade favored by assassins for its lethality at range.",
+    "tags": [
+      "uncommon",
+      "any",
+      "dexterity"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Kunai",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Kunai.png/80px-Kunai.png?391b36",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-lantern",
+    "kind": "relic",
+    "name": "Lantern",
+    "text": "Gain 1 Energy on the first turn of each combat.",
+    "flavorText": "An eerie lantern which illuminates only for the wielder.",
+    "tags": [
+      "common",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Lantern",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Lantern.png/80px-Lantern.png?6d8a8e",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-lee-s-waffle",
+    "kind": "relic",
+    "name": "Lee's Waffle",
+    "text": "Upon pickup, raise your Max HP by 7 and heal all of your HP.",
+    "flavorText": "\"Tastiest treat you will find in all the Spire! Baked today just for you.\"",
+    "tags": [
+      "shop",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Lee%27s_Waffle",
+    "image": "https://slaythespire.wiki.gg/images/thumb/LeesWaffle.png/80px-LeesWaffle.png?19df2f",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-letter-opener",
+    "kind": "relic",
+    "name": "Letter Opener",
+    "text": "Every time you play 3 Skills in a single turn, deal 5 damage to ALL enemies.",
+    "flavorText": "Unnaturally sharp.",
+    "tags": [
+      "uncommon",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Letter_Opener",
+    "image": "https://slaythespire.wiki.gg/images/thumb/LetterOpener.png/80px-LetterOpener.png?2bc511",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-lizard-tail",
+    "kind": "relic",
+    "name": "Lizard Tail",
+    "text": "When you would die, heal to 50% of your Max HP instead (works once).",
+    "flavorText": "A fake tail to trick enemies during combat.",
+    "tags": [
+      "rare",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Lizard_Tail",
+    "image": "https://slaythespire.wiki.gg/images/thumb/LizardTail.png/80px-LizardTail.png?62d9d8",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-magic-flower",
+    "kind": "relic",
+    "name": "Magic Flower",
+    "text": "Healing is 50% more effective during combat.",
+    "flavorText": "A flower long thought extinct, somehow preserved in perfect condition.",
+    "tags": [
+      "rare",
+      "ironclad",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Magic_Flower",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MagicFlower.png/80px-MagicFlower.png?d5df37",
+    "rarity": "Rare",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-mango",
+    "kind": "relic",
+    "name": "Mango",
+    "text": "Upon pickup, raise your Max HP by 14.",
+    "flavorText": "The most coveted forgotten fruit. Impeccably preserved with no signs of Spireblight.",
+    "tags": [
+      "rare",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Mango",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Mango.png/80px-Mango.png?7ff233",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-mark-of-pain",
+    "kind": "relic",
+    "name": "Mark of Pain",
+    "text": "Gain 1 Energy at the start of your turn. At the start of combat, shuffle 2 Wounds into your draw pile.",
+    "flavorText": "This brand was used by the northern tribes to signify warriors who had mastered pain in battle.",
+    "tags": [
+      "boss",
+      "ironclad",
+      "draw",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Mark_of_Pain",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MarkofPain.png/80px-MarkofPain.png?a71d1a",
+    "rarity": "Boss",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-mark-of-the-bloom",
+    "kind": "relic",
+    "name": "Mark of the Bloom",
+    "text": "You can no longer heal.",
+    "flavorText": "In the Beyond, thoughts and reality are one.",
+    "tags": [
+      "event",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Mark_of_the_Bloom",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MarkoftheBloom.png/80px-MarkoftheBloom.png?18ebb6",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-matryoshka",
+    "kind": "relic",
+    "name": "Matryoshka",
+    "text": "The next 2 non-boss chests you open contain 2 Relics.",
+    "flavorText": "A stackable set of painted dolls. The paint depicts an unknown bird with white eyes and blue feathers.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Matryoshka",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Matryoshka.png/80px-Matryoshka.png?5adf8f",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-maw-bank",
+    "kind": "relic",
+    "name": "Maw Bank",
+    "text": "Whenever you climb a floor, gain 12 Gold. No longer works when you spend any Gold at a shop.",
+    "flavorText": "Surprisingly popular, despite maw attacks being a regular occurrence.",
+    "tags": [
+      "common",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Maw_Bank",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MawBank.png/80px-MawBank.png?5fc7d1",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-meal-ticket",
+    "kind": "relic",
+    "name": "Meal Ticket",
+    "text": "Whenever you enter a shop, heal 15 HP.",
+    "flavorText": "Complimentary meatballs with every visit!",
+    "tags": [
+      "common",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Meal_Ticket",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MealTicket.png/80px-MealTicket.png?e0e58a",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-meat-on-the-bone",
+    "kind": "relic",
+    "name": "Meat on the Bone",
+    "text": "If your HP is at or below 50% at the end of combat, heal 12 HP.",
+    "flavorText": "The meat keeps replenishing, never seeming to fully run out.",
+    "tags": [
+      "uncommon",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Meat_on_the_Bone",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MeatontheBone.png/80px-MeatontheBone.png?f91a4b",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-medical-kit",
+    "kind": "relic",
+    "name": "Medical Kit",
+    "text": "Unplayable Status cards can now be played. Whenever you play a Status card, Exhaust it.",
+    "flavorText": "\"Has everything you need! Anti-itch, anti-burn, anti-venom, and more!\"",
+    "tags": [
+      "shop",
+      "any",
+      "exhaust"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Medical_Kit",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MedicalKit.png/80px-MedicalKit.png?b85d61",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-melange",
+    "kind": "relic",
+    "name": "Melange",
+    "text": "Whenever you shuffle your draw pile, Scry 3.",
+    "flavorText": "Mysterious sands from an unknown origin. Smells of cinnamon.",
+    "tags": [
+      "shop",
+      "watcher",
+      "draw",
+      "scry"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Melange",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Melange.png/80px-Melange.png?3cfa5c",
+    "rarity": "Shop",
+    "character": "Watcher"
+  },
+  {
+    "id": "relic-membership-card",
+    "kind": "relic",
+    "name": "Membership Card",
+    "text": "50% discount on all products!",
+    "flavorText": "\"Bonus membership offer for my most valuable customers!\"",
+    "tags": [
+      "shop",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Membership_Card",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MembershipCard.png/80px-MembershipCard.png?9529d8",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-mercury-hourglass",
+    "kind": "relic",
+    "name": "Mercury Hourglass",
+    "text": "At the start of your turn, deal 3 damage to ALL enemies.",
+    "flavorText": "An enchanted hourglass that endlessly drips.",
+    "tags": [
+      "uncommon",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Mercury_Hourglass",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MercuryHourglass.png/80px-MercuryHourglass.png?a6aafb",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-mimic-infestation",
+    "kind": "relic",
+    "name": "Mimic Infestation",
+    "text": "Treasure rooms in future acts are replaced by Elites. Elites no longer drop Relics.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MimicInfestation.png/80px-MimicInfestation.png?e3e13b",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-molten-egg",
+    "kind": "relic",
+    "name": "Molten Egg",
+    "text": "Whenever you add an Attack card to your deck, Upgrade it.",
+    "flavorText": "The egg of a Phoenix. It glows red hot with a simmering lava.",
+    "tags": [
+      "uncommon",
+      "any",
+      "damage",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Molten_Egg",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MoltenEgg2.png/80px-MoltenEgg2.png?6d8f02",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-mummified-hand",
+    "kind": "relic",
+    "name": "Mummified Hand",
+    "text": "Whenever you play a Power card, a random card in your hand costs 0 that turn.",
+    "flavorText": "Frequently twitches, especially when your pulse is high.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Mummified_Hand",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MummifiedHand.png/80px-MummifiedHand.png?dd905c",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-mutagenic-strength",
+    "kind": "relic",
+    "name": "Mutagenic Strength",
+    "text": "Start each combat with 3 Strength. At the end of your first turn, lose 3 Strength.",
+    "flavorText": "\"The results seem fleeting, triggering when the subject is in danger.\" - Unknown",
+    "tags": [
+      "event",
+      "any",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Mutagenic_Strength",
+    "image": "https://slaythespire.wiki.gg/images/thumb/MutagenicStrength.png/80px-MutagenicStrength.png?86eb1e",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-muzzle",
+    "kind": "relic",
+    "name": "Muzzle",
+    "text": "You can no longer increase your Max HP. All healing is halved.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Muzzle.png/80px-Muzzle.png?89cbdf",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-n-loth-s-gift",
+    "kind": "relic",
+    "name": "N'loth's Gift",
+    "text": "Triples the chance of finding Rare cards from combat rewards.",
+    "flavorText": "The strange gift from N'loth. Whenever you try and unwrap it, another wrapped box of the same size lies within.",
+    "tags": [
+      "event",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/N%27loth%27s_Gift",
+    "image": "https://slaythespire.wiki.gg/images/thumb/NlothsGift.png/80px-NlothsGift.png?77a0d8",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-n-loth-s-hungry-face",
+    "kind": "relic",
+    "name": "N'loth's Hungry Face",
+    "text": "The next non-Boss chest you open is empty.",
+    "flavorText": "You feel hungry.",
+    "tags": [
+      "event",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/N%27loth%27s_Hungry_Face",
+    "image": "https://slaythespire.wiki.gg/images/thumb/NlothsMask.png/80px-NlothsMask.png?420bdb",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-necronomicon",
+    "kind": "relic",
+    "name": "Necronomicon",
+    "text": "The first Attack played each turn that costs 2 or more is played twice. Upon pickup, obtain a special Curse.",
+    "flavorText": "Only a fool would try and harness this evil power. At night your dreams are haunted by images of the book devouring your mind.",
+    "tags": [
+      "event",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Necronomicon",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Necronomicon.png/80px-Necronomicon.png?8cf1d9",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-neow-s-lament",
+    "kind": "relic",
+    "name": "Neow's Lament",
+    "text": "Enemies in your first 3 combats will have 1 HP.",
+    "flavorText": "The blessing of lamentation bestowed by Neow.",
+    "tags": [
+      "event",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Neow%27s_Lament",
+    "image": "https://slaythespire.wiki.gg/images/thumb/NeowsBlessing.png/80px-NeowsBlessing.png?6cbbf1",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-nilry-s-codex",
+    "kind": "relic",
+    "name": "Nilry's Codex",
+    "text": "At the end of each turn, you may shuffle 1 of 3 random cards to shuffle into your draw pile.",
+    "flavorText": "Crafted by the infamous game master himself. Said to expand one's mind.",
+    "tags": [
+      "event",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Nilry%27s_Codex",
+    "image": "https://slaythespire.wiki.gg/images/thumb/NilrysCodex.png/80px-NilrysCodex.png?11f433",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-ninja-scroll",
+    "kind": "relic",
+    "name": "Ninja Scroll",
+    "text": "At the start each combat, add 3 Shivs into your hand.",
+    "flavorText": "Contains the secrets of assassination.",
+    "tags": [
+      "uncommon",
+      "silent"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ninja_Scroll",
+    "image": "https://slaythespire.wiki.gg/images/thumb/NinjaScroll.png/80px-NinjaScroll.png?5e08bc",
+    "rarity": "Uncommon",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-nuclear-battery",
+    "kind": "relic",
+    "name": "Nuclear Battery",
+    "text": "At the start of each combat, Channel 1 Plasma.",
+    "flavorText": "Ooooh...",
+    "tags": [
+      "boss",
+      "defect"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Nuclear_Battery",
+    "image": "https://slaythespire.wiki.gg/images/thumb/NuclearBattery.png/80px-NuclearBattery.png?c4c371",
+    "rarity": "Boss",
+    "character": "Defect"
+  },
+  {
+    "id": "relic-nunchaku",
+    "kind": "relic",
+    "name": "Nunchaku",
+    "text": "Every time you play 10 Attacks, gain 1 Energy.",
+    "flavorText": "A good training tool. Improves the posture and agility of the wielder.",
+    "tags": [
+      "common",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Nunchaku",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Nunchaku.png/80px-Nunchaku.png?cc0f75",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-odd-mushroom",
+    "kind": "relic",
+    "name": "Odd Mushroom",
+    "text": "When Vulnerable, take 25% more attack damage rather than 50%.",
+    "flavorText": "\"After consuming trichella parastius I felt larger and less... susceptible.\" - Ranwid",
+    "tags": [
+      "event",
+      "any",
+      "damage",
+      "vulnerable"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Odd_Mushroom",
+    "image": "https://slaythespire.wiki.gg/images/thumb/OddMushroom.png/80px-OddMushroom.png?387078",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-oddly-smooth-stone",
+    "kind": "relic",
+    "name": "Oddly Smooth Stone",
+    "text": "At the start of each combat, gain 1 Dexterity.",
+    "flavorText": "You have never seen something so smooth and pristine. This must be the work of the Ancients.",
+    "tags": [
+      "common",
+      "any",
+      "dexterity"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Oddly_Smooth_Stone",
+    "image": "https://slaythespire.wiki.gg/images/thumb/OddlySmoothStone.png/80px-OddlySmoothStone.png?4bd185",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-old-coin",
+    "kind": "relic",
+    "name": "Old Coin",
+    "text": "Upon pickup, gain 300 Gold.",
+    "flavorText": "Unique coins are highly valued by Merchants for their historical value and rare metallic composition.",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Old_Coin",
+    "image": "https://slaythespire.wiki.gg/images/thumb/OldCoin.png/80px-OldCoin.png?1c2cf1",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-omamori",
+    "kind": "relic",
+    "name": "Omamori",
+    "text": "Negate the next 2 Curses you obtain.",
+    "flavorText": "A common charm for staving off vile spirits. This one seems to possess a spark of divine energy.",
+    "tags": [
+      "common",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Omamori",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Omamori.png/80px-Omamori.png?d495e7",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-orange-pellets",
+    "kind": "relic",
+    "name": "Orange Pellets",
+    "text": "Whenever you play a Power, Attack, and Skill in the same turn, remove all of your debuffs.",
+    "flavorText": "Made from various fungi found throughout the Spire, they will stave off any affliction.",
+    "tags": [
+      "shop",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Orange_Pellets",
+    "image": "https://slaythespire.wiki.gg/images/thumb/OrangePellets.png/80px-OrangePellets.png?bbb2d1",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-orichalcum",
+    "kind": "relic",
+    "name": "Orichalcum",
+    "text": "If you end your turn without Block, gain 6 Block.",
+    "flavorText": "A green tinted metal of an unknown origin. Seemingly indestructible.",
+    "tags": [
+      "common",
+      "any",
+      "block"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Orichalcum",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Orichalcum.png/80px-Orichalcum.png?c37c55",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-ornamental-fan",
+    "kind": "relic",
+    "name": "Ornamental Fan",
+    "text": "Every time you play 3 Attacks in a single turn, gain 4 Block.",
+    "flavorText": "The fan seems to extend and harden as blood is spilled.",
+    "tags": [
+      "uncommon",
+      "any",
+      "block"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ornamental_Fan",
+    "image": "https://slaythespire.wiki.gg/images/thumb/OrnamentalFan.png/80px-OrnamentalFan.png?a1aeed",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-orrery",
+    "kind": "relic",
+    "name": "Orrery",
+    "text": "Upon pickup, choose and add 5 cards to your deck.",
+    "flavorText": "\"Once you understand the universe...\" - Zoroth",
+    "tags": [
+      "shop",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Orrery",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Orrery.png/80px-Orrery.png?ad8d8c",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-pandora-s-box",
+    "kind": "relic",
+    "name": "Pandora's Box",
+    "text": "Upon pickup, Transform all Strike and Defend cards.",
+    "flavorText": "You have a bad feeling about opening this.",
+    "tags": [
+      "boss",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Pandora%27s_Box",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PandorasBox.png/80px-PandorasBox.png?712e4a",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-pantograph",
+    "kind": "relic",
+    "name": "Pantograph",
+    "text": "At the start of Boss combats, heal 25 HP.",
+    "flavorText": "\"Solid foundations are not accidental. Tools for planning are a must.\" - The Architect",
+    "tags": [
+      "uncommon",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Pantograph",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Pantograph.png/80px-Pantograph.png?da972c",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-paper-krane",
+    "kind": "relic",
+    "name": "Paper Krane",
+    "text": "Enemies with Weak deal 40% less damage rather than 25%.",
+    "flavorText": "An origami of a creature from a past age.",
+    "tags": [
+      "uncommon",
+      "silent",
+      "damage",
+      "weak"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Paper_Krane",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PaperCrane.png/80px-PaperCrane.png?fa0333",
+    "rarity": "Uncommon",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-paper-phrog",
+    "kind": "relic",
+    "name": "Paper Phrog",
+    "text": "Enemies with Vulnerable take 75% more damage rather than 50%.",
+    "flavorText": "The paper continually folds and unfolds itself into the shape of a small creature.",
+    "tags": [
+      "uncommon",
+      "ironclad",
+      "damage",
+      "vulnerable"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Paper_Phrog",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PaperFrog.png/80px-PaperFrog.png?a89503",
+    "rarity": "Uncommon",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-peace-pipe",
+    "kind": "relic",
+    "name": "Peace Pipe",
+    "text": "You can now remove cards from your deck at Rest Sites.",
+    "flavorText": "Clears the mind and cleanses the soul.",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Peace_Pipe",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PeacePipe.png/80px-PeacePipe.png?9c5737",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-pear",
+    "kind": "relic",
+    "name": "Pear",
+    "text": "Upon pickup, raise your Max HP by 10.",
+    "flavorText": "A common fruit before the Spireblight.",
+    "tags": [
+      "uncommon",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Pear",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Pear.png/80px-Pear.png?3ea4bd",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-pen-nib",
+    "kind": "relic",
+    "name": "Pen Nib",
+    "text": "Every 10th Attack you play deals double damage.",
+    "flavorText": "Holding the nib, you can see everyone ever slain by a previous owner of the pen. A violent history.",
+    "tags": [
+      "common",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Pen_Nib",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PenNib.png/80px-PenNib.png?3d858e",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-philosopher-s-stone",
+    "kind": "relic",
+    "name": "Philosopher's Stone",
+    "text": "Gain 1 Energy at the start of your turn. ALL enemies start combat with 1 Strength.",
+    "flavorText": "Raw energy emanates from the stone, empowering all nearby.",
+    "tags": [
+      "boss",
+      "any",
+      "energy",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Philosopher%27s_Stone",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PhilosophersStone.png/80px-PhilosophersStone.png?28b31d",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-pocketwatch",
+    "kind": "relic",
+    "name": "Pocketwatch",
+    "text": "Whenever you play 3 or less cards during your turn, draw 3 additional cards at the start of your next turn.",
+    "flavorText": "The hands seem stuck on the 3 o'clock position.",
+    "tags": [
+      "rare",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Pocketwatch",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Pocketwatch.png/80px-Pocketwatch.png?711d76",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-post-durian",
+    "kind": "relic",
+    "name": "Post-Durian",
+    "text": "Lose 50% of your Max HP.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Durian.png/80px-Durian.png?d37451",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-potion-belt",
+    "kind": "relic",
+    "name": "Potion Belt",
+    "text": "Upon pickup, gain 2 Potion slots.",
+    "flavorText": "I can hold more Potions using this belt!",
+    "tags": [
+      "common",
+      "any",
+      "potion"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Potion_Belt",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PotionBelt.png/80px-PotionBelt.png?21315e",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-prayer-wheel",
+    "kind": "relic",
+    "name": "Prayer Wheel",
+    "text": "Normal enemies drop an additional card reward.",
+    "flavorText": "The wheel continues to spin, never stopping.",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Prayer_Wheel",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PrayerWheel.png/80px-PrayerWheel.png?44f961",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-preserved-insect",
+    "kind": "relic",
+    "name": "Preserved Insect",
+    "text": "Enemies in Elite combats have 25% less HP.",
+    "flavorText": "The insect seems to create a shrinking aura that targets particularly large enemies.",
+    "tags": [
+      "common",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Preserved_Insect",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PreservedInsect.png/80px-PreservedInsect.png?dccac3",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-prismatic-shard",
+    "kind": "relic",
+    "name": "Prismatic Shard",
+    "text": "Combat reward screens now contain Colorless cards and cards from other colors.",
+    "flavorText": "Looking through the shard, you are able to see entirely new perspectives.",
+    "tags": [
+      "shop",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Prismatic_Shard",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PrismaticShard.png/80px-PrismaticShard.png?3616d3",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-pure-water",
+    "kind": "relic",
+    "name": "Pure Water",
+    "text": "At the start of each combat, add 1 Miracle into your hand.",
+    "flavorText": "Filtered through fine sand and free of impurities.",
+    "tags": [
+      "starter",
+      "watcher"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Pure_Water",
+    "image": "https://slaythespire.wiki.gg/images/thumb/PureWater.png/80px-PureWater.png?686c9c",
+    "rarity": "Starter",
+    "character": "Watcher"
+  },
+  {
+    "id": "relic-question-card",
+    "kind": "relic",
+    "name": "Question Card",
+    "text": "Future card rewards have 1 additional card to choose from.",
+    "flavorText": "\"Those with more choices minimize the downside to chaos.\" - Kublai the Great",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Question_Card",
+    "image": "https://slaythespire.wiki.gg/images/thumb/QuestionCard.png/80px-QuestionCard.png?1b1942",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-red-circlet",
+    "kind": "relic",
+    "name": "Red Circlet",
+    "text": "You ran out of relics. Impressive!",
+    "flavorText": "Looks very pretty.",
+    "tags": [
+      "special",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Red_Circlet",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RedCirclet.png/80px-RedCirclet.png?f724cf",
+    "rarity": "Special",
+    "character": "Any"
+  },
+  {
+    "id": "relic-red-mask",
+    "kind": "relic",
+    "name": "Red Mask",
+    "text": "At the start of each combat, apply 1 Weak to ALL enemies.",
+    "flavorText": "This very stylish looking mask belongs to the leader of the Red Mask Bandits. Technically that makes you the leader now?",
+    "tags": [
+      "event",
+      "any",
+      "weak"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Red_Mask",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RedMask.png/80px-RedMask.png?af8f76",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-red-skull",
+    "kind": "relic",
+    "name": "Red Skull",
+    "text": "While your HP is at or below 50%, you have 3 additional Strength.",
+    "flavorText": "A small skull covered in ornamental paint.",
+    "tags": [
+      "common",
+      "ironclad",
+      "healing",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Red_Skull",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RedSkull.png/80px-RedSkull.png?69d859",
+    "rarity": "Common",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-regal-pillow",
+    "kind": "relic",
+    "name": "Regal Pillow",
+    "text": "Whenever you Rest, heal an additional 15 HP.",
+    "flavorText": "Now you can get a proper night's rest.",
+    "tags": [
+      "common",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Regal_Pillow",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RegalPillow.png/80px-RegalPillow.png?cf6f19",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-ring-of-the-serpent",
+    "kind": "relic",
+    "name": "Ring of the Serpent",
+    "text": "Replaces Ring of the Snake. At the start of your turn, draw 1 additional card.",
+    "flavorText": "Your ring has morphed and changed forms.",
+    "tags": [
+      "boss",
+      "silent",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ring_of_the_Serpent",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RingoftheSerpent.png/80px-RingoftheSerpent.png?9110b2",
+    "rarity": "Boss",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-ring-of-the-snake",
+    "kind": "relic",
+    "name": "Ring of the Snake",
+    "text": "At the start of each combat, draw 2 additional cards.",
+    "flavorText": "Made from a fossilized snake. Represents great skill as a huntress.",
+    "tags": [
+      "starter",
+      "silent",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ring_of_the_Snake",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RingoftheSnake.png/80px-RingoftheSnake.png?428c38",
+    "rarity": "Starter",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-runic-capacitor",
+    "kind": "relic",
+    "name": "Runic Capacitor",
+    "text": "Start each combat with 3 additional Orb slots.",
+    "flavorText": "More is better.",
+    "tags": [
+      "shop",
+      "defect"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Runic_Capacitor",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RunicCapacitor.png/80px-RunicCapacitor.png?6243cb",
+    "rarity": "Shop",
+    "character": "Defect"
+  },
+  {
+    "id": "relic-runic-cube",
+    "kind": "relic",
+    "name": "Runic Cube",
+    "text": "Whenever you lose HP, draw 1 card.",
+    "flavorText": "The runes are indecipherable.",
+    "tags": [
+      "boss",
+      "ironclad",
+      "draw",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Runic_Cube",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RunicCube.png/80px-RunicCube.png?6af55b",
+    "rarity": "Boss",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-runic-dome",
+    "kind": "relic",
+    "name": "Runic Dome",
+    "text": "Gain 1 Energy at the start of your turn. You can no longer see enemy intents.",
+    "flavorText": "The runes are indecipherable.",
+    "tags": [
+      "boss",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Runic_Dome",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RunicDome.png/80px-RunicDome.png?eff708",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-runic-pyramid",
+    "kind": "relic",
+    "name": "Runic Pyramid",
+    "text": "At the end of your turn, you no longer discard your hand.",
+    "flavorText": "The runes are indecipherable.",
+    "tags": [
+      "boss",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Runic_Pyramid",
+    "image": "https://slaythespire.wiki.gg/images/thumb/RunicPyramid.png/80px-RunicPyramid.png?b3c035",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-sacred-bark",
+    "kind": "relic",
+    "name": "Sacred Bark",
+    "text": "Double the effectiveness of potions.",
+    "flavorText": "A bark rumored to originate from the World tree.",
+    "tags": [
+      "boss",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Sacred_Bark",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SacredBark.png/80px-SacredBark.png?ea7218",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-scatterbrain",
+    "kind": "relic",
+    "name": "Scatterbrain",
+    "text": "Draw 1 less card a turn.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Scatterbrain.png/80px-Scatterbrain.png?9202d4",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-self-forming-clay",
+    "kind": "relic",
+    "name": "Self-Forming Clay",
+    "text": "Whenever you lose HP, gain 3 Block next turn.",
+    "flavorText": "\"Most curious! It appears to form itself loosely on my thoughts! Tele-clay?\" - Ranwid",
+    "tags": [
+      "uncommon",
+      "ironclad",
+      "block",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Self-Forming_Clay",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SelfFormingClay.png/80px-SelfFormingClay.png?80d861",
+    "rarity": "Uncommon",
+    "character": "Ironclad"
+  },
+  {
+    "id": "relic-shield-of-blight",
+    "kind": "relic",
+    "name": "Shield of Blight",
+    "text": "Enemies have 50% more HP.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BlightShield.png/80px-BlightShield.png?9c9465",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-shovel",
+    "kind": "relic",
+    "name": "Shovel",
+    "text": "You can now Dig for relics at Rest Sites.",
+    "flavorText": "The Spire houses all number of relics from past civilizations and powerful adventurers lost to time. Time to go dig them up!",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Shovel",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Shovel.png/80px-Shovel.png?2ddcce",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-shuriken",
+    "kind": "relic",
+    "name": "Shuriken",
+    "text": "Every time you play 3 Attacks in a single turn, gain 1 Strength.",
+    "flavorText": "Lightweight throwing weapons. Recommend going for the eyes.",
+    "tags": [
+      "uncommon",
+      "any",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Shuriken",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Shuriken.png/80px-Shuriken.png?91b5e9",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-singing-bowl",
+    "kind": "relic",
+    "name": "Singing Bowl",
+    "text": "When adding cards to your deck, you may raise your Max HP by 2 instead.",
+    "flavorText": "This well-used artifact rings out with a beautiful melody when struck.",
+    "tags": [
+      "uncommon",
+      "any",
+      "healing",
+      "artifact"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Singing_Bowl",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SingingBowl.png/80px-SingingBowl.png?20b4b2",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-slaver-s-collar",
+    "kind": "relic",
+    "name": "Slaver's Collar",
+    "text": "During Boss and Elite combats, gain 1 Energy at the start of your turn.",
+    "flavorText": "Rusty miserable chains.",
+    "tags": [
+      "boss",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Slaver%27s_Collar",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SlaversCollar.png/80px-SlaversCollar.png?f69488",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-sling-of-courage",
+    "kind": "relic",
+    "name": "Sling of Courage",
+    "text": "Start each Elite combat with 2 Strength.",
+    "flavorText": "A handy tool for dealing with particularly tough opponents.",
+    "tags": [
+      "shop",
+      "any",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Sling_of_Courage",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Sling.png/80px-Sling.png?8257f9",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-smiling-mask",
+    "kind": "relic",
+    "name": "Smiling Mask",
+    "text": "The merchant's card removal service now always costs 50 Gold.",
+    "flavorText": "Mask worn by the merchant. He must have spares...",
+    "tags": [
+      "common",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Smiling_Mask",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SmilingMask.png/80px-SmilingMask.png?2f04cd",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-snecko-eye",
+    "kind": "relic",
+    "name": "Snecko Eye",
+    "text": "At the start of your turn, draw 2 additional cards. Start each combat Confused.",
+    "flavorText": "An eye of a fallen snecko. Much larger than you imagined.",
+    "tags": [
+      "boss",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Snecko_Eye",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SneckoEye.png/80px-SneckoEye.png?9be98a",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-snecko-skull",
+    "kind": "relic",
+    "name": "Snecko Skull",
+    "text": "Whenever you apply Poison, apply an additional 1 Poison.",
+    "flavorText": "A snecko skull in pristine condition. Mysteriously clean and smooth, dirt and grime fall off inexplicably.",
+    "tags": [
+      "common",
+      "silent",
+      "poison"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Snecko_Skull",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SnakeSkull.png/80px-SnakeSkull.png?40fc82",
+    "rarity": "Common",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-sozu",
+    "kind": "relic",
+    "name": "Sozu",
+    "text": "Gain 1 Energy at the start of your turn. You can no longer obtain potions.",
+    "flavorText": "You notice that magical liquids seem to lose their properties when near this relic.",
+    "tags": [
+      "boss",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Sozu",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Sozu.png/80px-Sozu.png?32ffb7",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-spear-of-blight",
+    "kind": "relic",
+    "name": "Spear of Blight",
+    "text": "Enemies deal 100% more damage.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/BlightSpear.png/80px-BlightSpear.png?b5e050",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-spirit-poop",
+    "kind": "relic",
+    "name": "Spirit Poop",
+    "text": "It's unpleasant.",
+    "flavorText": "The charred remains of your offering to the spirits.",
+    "tags": [
+      "event",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Spirit_Poop",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SpiritPoop.png/80px-SpiritPoop.png?a67bd3",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-ssserpent-head",
+    "kind": "relic",
+    "name": "Ssserpent Head",
+    "text": "Whenever you enter a? room, gain 50 Gold.",
+    "flavorText": "The most fulfilling of lives is that in which you can buy anything!",
+    "tags": [
+      "event",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ssserpent_Head",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SsserpentHead.png/80px-SsserpentHead.png?2554a8",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-stone-calendar",
+    "kind": "relic",
+    "name": "Stone Calendar",
+    "text": "At the end of turn 7, deal 52 damage to ALL enemies.",
+    "flavorText": "The passage of time is imperceptible in the Spire.",
+    "tags": [
+      "rare",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Stone_Calendar",
+    "image": "https://slaythespire.wiki.gg/images/thumb/StoneCalendar.png/80px-StoneCalendar.png?23e7f8",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-strange-spoon",
+    "kind": "relic",
+    "name": "Strange Spoon",
+    "text": "Cards which Exhaust when played will instead discard 50% of the time.",
+    "flavorText": "Staring at the spoon, it appears to bend and twist around before your eyes.",
+    "tags": [
+      "shop",
+      "any",
+      "exhaust"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Strange_Spoon",
+    "image": "https://slaythespire.wiki.gg/images/thumb/StrangeSpoon.png/80px-StrangeSpoon.png?57fad9",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-strawberry",
+    "kind": "relic",
+    "name": "Strawberry",
+    "text": "Upon pickup, raise your Max HP by 7.",
+    "flavorText": "\"Delicious! Haven't seen any of these since the blight.\" - Ranwid",
+    "tags": [
+      "common",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Strawberry",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Strawberry.png/80px-Strawberry.png?80ad49",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-strike-dummy",
+    "kind": "relic",
+    "name": "Strike Dummy",
+    "text": "Cards containing \"Strike\" deal 3 additional damage.",
+    "flavorText": "It's beat up.",
+    "tags": [
+      "uncommon",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Strike_Dummy",
+    "image": "https://slaythespire.wiki.gg/images/thumb/StrikeDummy.png/80px-StrikeDummy.png?8d3dda",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-sundial",
+    "kind": "relic",
+    "name": "Sundial",
+    "text": "Every 3 times you shuffle your draw pile, gain 2 Energy.",
+    "flavorText": "\"Early man's foolish obsession with time caused them to look to the sky for guidance, hoping for something permanent.\" - Zoroth",
+    "tags": [
+      "uncommon",
+      "any",
+      "draw",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Sundial",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Sundial.png/80px-Sundial.png?8dca2f",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-symbiotic-virus",
+    "kind": "relic",
+    "name": "Symbiotic Virus",
+    "text": "At the start of each combat, Channel 1 Dark.",
+    "flavorText": "A little bit of bad can do a lot of good.",
+    "tags": [
+      "uncommon",
+      "defect"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Symbiotic_Virus",
+    "image": "https://slaythespire.wiki.gg/images/thumb/SymbioticVirus.png/80px-SymbioticVirus.png?d2272b",
+    "rarity": "Uncommon",
+    "character": "Defect"
+  },
+  {
+    "id": "relic-teardrop-locket",
+    "kind": "relic",
+    "name": "Teardrop Locket",
+    "text": "Start each combat in Calm.",
+    "flavorText": "Its owner blind, its contents unseen.",
+    "tags": [
+      "uncommon",
+      "watcher",
+      "stance"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Teardrop_Locket",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TeardropLocket.png/80px-TeardropLocket.png?f3c4dc",
+    "rarity": "Uncommon",
+    "character": "Watcher"
+  },
+  {
+    "id": "relic-the-abacus",
+    "kind": "relic",
+    "name": "The Abacus",
+    "text": "Whenever you shuffle your draw pile, gain 6 Block.",
+    "flavorText": "One...Two...Three...",
+    "tags": [
+      "shop",
+      "any",
+      "block",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/The_Abacus",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TheAbacus.png/80px-TheAbacus.png?dd69f6",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-the-boot",
+    "kind": "relic",
+    "name": "The Boot",
+    "text": "Whenever you would deal 4 or less unblocked Attack damage, increase it to 5.",
+    "flavorText": "When wound up, the boot grows larger in size.",
+    "tags": [
+      "common",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/The_Boot",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Boot.png/80px-Boot.png?9956a3",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-the-courier",
+    "kind": "relic",
+    "name": "The Courier",
+    "text": "The Merchant restocks cards, relics, and potions. All prices are reduced by 20%.",
+    "flavorText": "The merchant's personal pet!",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/The_Courier",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TheCourier.png/80px-TheCourier.png?9ba613",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-the-specimen",
+    "kind": "relic",
+    "name": "The Specimen",
+    "text": "Whenever an enemy dies, transfer any Poison it has to a random enemy.",
+    "flavorText": "\"Fascinating! I found a mutated creature demonstrating astounding toxic properties. Storing a sample for later examination.\" - Ranwid",
+    "tags": [
+      "rare",
+      "silent",
+      "poison"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/The_Specimen",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TheSpecimen.png/80px-TheSpecimen.png?d3557f",
+    "rarity": "Rare",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-thread-and-needle",
+    "kind": "relic",
+    "name": "Thread and Needle",
+    "text": "At the start of each combat, gain 4 Plated Armor.",
+    "flavorText": "Wrapping the magical thread around your body, you feel harder to the touch.",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Thread_and_Needle",
+    "image": "https://slaythespire.wiki.gg/images/thumb/ThreadandNeedle.png/80px-ThreadandNeedle.png?99b406",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-time-maze",
+    "kind": "relic",
+    "name": "Time Maze",
+    "text": "You cannot play more than 15 cards per turn.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TimeMaze.png/80px-TimeMaze.png?272835",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-tingsha",
+    "kind": "relic",
+    "name": "Tingsha",
+    "text": "Whenever you discard a card during your turn, deal 3 damage to a random enemy.",
+    "flavorText": "The sound this instrument generates seems to be capable of reverberating to painful levels of volume.",
+    "tags": [
+      "rare",
+      "silent",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Tingsha",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Tingsha.png/80px-Tingsha.png?891b21",
+    "rarity": "Rare",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-tiny-chest",
+    "kind": "relic",
+    "name": "Tiny Chest",
+    "text": "Every 4th? room is a Treasure room.",
+    "flavorText": "\"A fine prototype.\" - The Architect",
+    "tags": [
+      "common",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Tiny_Chest",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TinyChest.png/80px-TinyChest.png?598a33",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-tiny-house",
+    "kind": "relic",
+    "name": "Tiny House",
+    "text": "Upon pickup, obtain 1 Potion. Gain 50 Gold. Raise your Max HP by 5. Obtain 1 card. Upgrade 1 random card.",
+    "flavorText": "\"A near perfect implementation of miniaturization. My finest work to date, but still not adequate.\" - The Architect",
+    "tags": [
+      "boss",
+      "any",
+      "healing",
+      "potion"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Tiny_House",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TinyHouse.png/80px-TinyHouse.png?591f4c",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-toolbox",
+    "kind": "relic",
+    "name": "Toolbox",
+    "text": "At the start of each combat, choose 1 of 3 random Colorless cards and add the chosen card into your hand.",
+    "flavorText": "A tool for every job.",
+    "tags": [
+      "shop",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Toolbox",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Toolbox.png/80px-Toolbox.png?4c82b5",
+    "rarity": "Shop",
+    "character": "Any"
+  },
+  {
+    "id": "relic-torii",
+    "kind": "relic",
+    "name": "Torii",
+    "text": "Whenever you would receive 5 or less unblocked Attack damage, reduce it to 1.",
+    "flavorText": "Holding the small Torii, you feel a sense of calm and safety drift through your mind.",
+    "tags": [
+      "rare",
+      "any",
+      "damage",
+      "stance"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Torii",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Torii.png/80px-Torii.png?3fa368",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-tough-bandages",
+    "kind": "relic",
+    "name": "Tough Bandages",
+    "text": "Whenever you discard a card during your turn, gain 3 Block.",
+    "flavorText": "Loss gives strength.",
+    "tags": [
+      "rare",
+      "silent",
+      "block",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Tough_Bandages",
+    "image": "https://slaythespire.wiki.gg/images/thumb/ToughBandages.png/80px-ToughBandages.png?ad78e1",
+    "rarity": "Rare",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-toxic-egg",
+    "kind": "relic",
+    "name": "Toxic Egg",
+    "text": "Whenever you add a Skill card to your deck, Upgrade it.",
+    "flavorText": "\"What a marvelous discovery! This appears to be the inert egg of some magical creature. Who or what created this?\" - Ranwid",
+    "tags": [
+      "uncommon",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Toxic_Egg",
+    "image": "https://slaythespire.wiki.gg/images/thumb/ToxicEgg2.png/80px-ToxicEgg2.png?3b14ea",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-toy-ornithopter",
+    "kind": "relic",
+    "name": "Toy Ornithopter",
+    "text": "Whenever you use a potion, heal 5 HP.",
+    "flavorText": "\"This little toy is the perfect companion for the lone adventurer!\"",
+    "tags": [
+      "common",
+      "any",
+      "healing",
+      "potion"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Toy_Ornithopter",
+    "image": "https://slaythespire.wiki.gg/images/thumb/ToyOrnithopter.png/80px-ToyOrnithopter.png?379d4d",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-tungsten-rod",
+    "kind": "relic",
+    "name": "Tungsten Rod",
+    "text": "Whenever you would lose HP, lose 1 less.",
+    "flavorText": "It's very very heavy.",
+    "tags": [
+      "rare",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Tungsten_Rod",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TungstenRod.png/80px-TungstenRod.png?1512ee",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-turnip",
+    "kind": "relic",
+    "name": "Turnip",
+    "text": "You can no longer become Frail.",
+    "flavorText": "Best with Ginger.",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Turnip",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Turnip.png/80px-Turnip.png?2143e1",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-twisted-funnel",
+    "kind": "relic",
+    "name": "Twisted Funnel",
+    "text": "At the start of each combat, apply 4 Poison to ALL enemies.",
+    "flavorText": "I wouldn't drink out of it.",
+    "tags": [
+      "shop",
+      "silent",
+      "poison"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Twisted_Funnel",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TwistedFunnel.png/80px-TwistedFunnel.png?db98b6",
+    "rarity": "Shop",
+    "character": "Silent"
+  },
+  {
+    "id": "relic-twisting-mind",
+    "kind": "relic",
+    "name": "Twisting Mind",
+    "text": "At the end of your turn, add 1 random Status card to the top of your draw pile.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any",
+      "draw",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/TwistingMind.png/80px-TwistingMind.png?825c6c",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-unceasing-top",
+    "kind": "relic",
+    "name": "Unceasing Top",
+    "text": "Whenever you have no cards in hand during your turn, draw a card.",
+    "flavorText": "The top continues to spin effortlessly as if you were in a dream.",
+    "tags": [
+      "rare",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Unceasing_Top",
+    "image": "https://slaythespire.wiki.gg/images/thumb/UnceasingTop.png/80px-UnceasingTop.png?907f82",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-vajra",
+    "kind": "relic",
+    "name": "Vajra",
+    "text": "At the start of each combat, gain 1 Strength.",
+    "flavorText": "An ornamental relic given to warriors displaying glory in battle.",
+    "tags": [
+      "common",
+      "any",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Vajra",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Vajra.png/80px-Vajra.png?39bb77",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-velvet-choker",
+    "kind": "relic",
+    "name": "Velvet Choker",
+    "text": "Gain 1 Energy at the start of your turn. You cannot play more than 6 cards per turn.",
+    "flavorText": "\"Immense power, but too limited.\" - Kublai the Great",
+    "tags": [
+      "boss",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Velvet_Choker",
+    "image": "https://slaythespire.wiki.gg/images/thumb/VelvetChoker.png/80px-VelvetChoker.png?496076",
+    "rarity": "Boss",
+    "character": "Any"
+  },
+  {
+    "id": "relic-violet-lotus",
+    "kind": "relic",
+    "name": "Violet Lotus",
+    "text": "Whenever you exit Calm, gain an additional Energy.",
+    "flavorText": "The old texts describe that the surface of \"mana pools\" were littered with these flowers.",
+    "tags": [
+      "boss",
+      "watcher",
+      "energy",
+      "stance"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Violet_Lotus",
+    "image": "https://slaythespire.wiki.gg/images/thumb/VioletLotus.png/80px-VioletLotus.png?500406",
+    "rarity": "Boss",
+    "character": "Watcher"
+  },
+  {
+    "id": "relic-void-essence",
+    "kind": "relic",
+    "name": "Void Essence",
+    "text": "Lose 1 Energy permanently.",
+    "flavorText": "",
+    "tags": [
+      "blight",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Custom_Mode#Blights",
+    "image": "https://slaythespire.wiki.gg/images/thumb/VoidEssence.png/80px-VoidEssence.png?898329",
+    "rarity": "Blight",
+    "character": "Any"
+  },
+  {
+    "id": "relic-war-paint",
+    "kind": "relic",
+    "name": "War Paint",
+    "text": "Upon pick up, Upgrade 2 random Skills.",
+    "flavorText": "In the past, Ironclads would create wards using enchanted war paint before charging into battle.",
+    "tags": [
+      "common",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/War_Paint",
+    "image": "https://slaythespire.wiki.gg/images/thumb/WarPaint.png/80px-WarPaint.png?9de612",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-warped-tongs",
+    "kind": "relic",
+    "name": "Warped Tongs",
+    "text": "At the start of your turn, Upgrade a random card in your hand for the rest of combat.",
+    "flavorText": "The cursed tongs emit a strong desire to return to where they were stolen from.",
+    "tags": [
+      "event",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Warped_Tongs",
+    "image": "https://slaythespire.wiki.gg/images/thumb/WarpedTongs.png/80px-WarpedTongs.png?4c3fee",
+    "rarity": "Event",
+    "character": "Any"
+  },
+  {
+    "id": "relic-whetstone",
+    "kind": "relic",
+    "name": "Whetstone",
+    "text": "Upon pickup, Upgrade 2 random Attacks.",
+    "flavorText": "\"Flesh never beats steel.\" - Kublai the Great",
+    "tags": [
+      "common",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Whetstone",
+    "image": "https://slaythespire.wiki.gg/images/thumb/Whetstone.png/80px-Whetstone.png?21d916",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "relic-white-beast-statue",
+    "kind": "relic",
+    "name": "White Beast Statue",
+    "text": "Potions always appear in combat rewards.",
+    "flavorText": "A small white statue of a creature you have never seen before.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/White_Beast_Statue",
+    "image": "https://slaythespire.wiki.gg/images/thumb/WhiteBeastStatue.png/80px-WhiteBeastStatue.png?9da036",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "relic-wing-boots",
+    "kind": "relic",
+    "name": "Wing Boots",
+    "text": "You may ignore paths when choosing the next room to travel to 3 times.",
+    "flavorText": "Stylish.",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Wing_Boots",
+    "image": "https://slaythespire.wiki.gg/images/thumb/WingedGreaves.png/80px-WingedGreaves.png?5fef6d",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "relic-wrist-blade",
+    "kind": "relic",
+    "name": "Wrist Blade",
+    "text": "Attacks that cost 0 deal 4 additional damage.",
+    "flavorText": "Handy for assassinations.",
+    "tags": [
+      "boss",
+      "silent",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Wrist_Blade",
+    "image": "https://slaythespire.wiki.gg/images/thumb/WristBlade.png/80px-WristBlade.png?942016",
+    "rarity": "Boss",
+    "character": "Silent"
+  }
+]

@@ -200,6 +200,38 @@ select {
   padding: 0 14px;
 }
 
+.kind-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.kind-button {
+  min-height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0 10px;
+  color: var(--color-primary);
+  background: var(--color-background);
+  font-weight: 800;
+}
+
+.kind-button:hover {
+  background: var(--color-hover);
+}
+
+.kind-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.kind-button.active {
+  border-color: var(--color-primary);
+  color: #ffffff;
+  background: var(--color-primary);
+}
+
 .filter-bar select {
   width: 100%;
   min-height: 44px;
@@ -270,7 +302,8 @@ select {
   list-style: none;
 }
 
-.card-row {
+.card-row,
+.catalog-row {
   display: grid;
   grid-template-columns: 172px minmax(0, 1fr);
   gap: 20px;
@@ -282,11 +315,24 @@ select {
   background: var(--color-background);
 }
 
-.card-row:hover {
+.card-row:hover,
+.catalog-row:hover {
   box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3);
 }
 
-.card-image {
+.card-image,
+.item-image {
+  width: 160px;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.item-image {
+  justify-self: center;
+  width: 80px;
+}
+
+.character-image {
   width: 160px;
   max-width: 100%;
   border-radius: 8px;
@@ -314,6 +360,13 @@ select {
   max-width: 620px;
   margin: 0;
   color: var(--color-secondary);
+  line-height: 1.45;
+}
+
+.flavor-text {
+  margin: 0;
+  color: var(--color-secondary);
+  font-style: italic;
   line-height: 1.45;
 }
 
@@ -374,6 +427,31 @@ select {
 
 .run-editor label {
   font-weight: 800;
+}
+
+.file-upload {
+  display: grid;
+  gap: 8px;
+}
+
+.file-upload input {
+  width: 100%;
+  max-width: 420px;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+.file-upload input:hover {
+  background: var(--color-hover);
+}
+
+.file-upload input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 .run-editor textarea {
@@ -438,6 +516,34 @@ select {
   font-size: 0.78rem;
 }
 
+.run-inventory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.run-inventory section {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--color-background);
+}
+
+.run-inventory h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.run-inventory ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-secondary);
+}
+
 .recommendation-list {
   display: grid;
   gap: 10px;
@@ -491,6 +597,17 @@ select {
   color: var(--color-secondary);
 }
 
+.catalog-attribution {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.catalog-attribution a {
+  color: var(--color-primary);
+}
+
 @media (max-width: 860px) {
   :root {
     --app-header-height: 146px;
@@ -539,15 +656,25 @@ select {
     justify-content: space-between;
   }
 
-  .card-row {
+  .kind-switcher {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-row,
+  .catalog-row {
     grid-template-columns: 112px minmax(0, 1fr);
     gap: 14px;
     min-height: 0;
     align-items: start;
   }
 
-  .card-image {
+  .card-image,
+  .character-image {
     width: 112px;
+  }
+
+  .item-image {
+    width: 72px;
   }
 
   .card-copy h2 {
@@ -556,5 +683,9 @@ select {
 
   .run-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .run-inventory {
+    grid-template-columns: 1fr;
   }
 }

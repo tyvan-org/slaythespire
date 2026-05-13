@@ -1,4 +1,8 @@
 import cardImageManifest from "../../cards/manifest.json";
+import generatedCards from "../data/cards.json";
+import generatedCharacters from "../data/characters.json";
+import generatedPotions from "../data/potions.json";
+import generatedRelics from "../data/relics.json";
 
 const cardImageUrls = import.meta.glob("../../cards/**/*.png", {
   eager: true,
@@ -12,10 +16,12 @@ export type Rarity = "Common" | "Uncommon" | "Rare" | "Starter" | "Special" | "C
 
 type BaseCatalogItem = {
   id: string;
-  kind: "card" | "relic" | "potion" | "event";
+  kind: "card" | "relic" | "potion" | "character" | "event";
   name: string;
   text: string;
   tags: string[];
+  wikiUrl?: string;
+  image?: string;
 };
 
 export type CardItem = BaseCatalogItem & {
@@ -33,12 +39,27 @@ export type CardItem = BaseCatalogItem & {
 
 export type RelicItem = BaseCatalogItem & {
   kind: "relic";
-  rarity: Rarity | "Boss" | "Shop";
+  rarity: Rarity | "Boss" | "Shop" | "Event" | "Blight";
+  character?: Character | "Any";
+  flavorText?: string;
 };
 
 export type PotionItem = BaseCatalogItem & {
   kind: "potion";
   rarity: Rarity;
+  character?: Character | "Any";
+  upgradedText?: string;
+};
+
+export type CharacterItem = BaseCatalogItem & {
+  kind: "character";
+  maxHp: number;
+  ascensionMaxHp?: number;
+  startingRelic: string;
+  bossRelicUpgrade?: string;
+  startingDeck: { name: string; count: number }[];
+  uniqueRelics: string[];
+  uniquePotions: string[];
 };
 
 export type EventItem = BaseCatalogItem & {
@@ -46,7 +67,7 @@ export type EventItem = BaseCatalogItem & {
   act: "Act 1" | "Act 2" | "Act 3" | "Any";
 };
 
-export type CatalogItem = CardItem | RelicItem | PotionItem | EventItem;
+export type CatalogItem = CardItem | RelicItem | PotionItem | CharacterItem | EventItem;
 
 export type CatalogFilters = {
   kind?: CatalogItem["kind"];
@@ -67,7 +88,7 @@ type CardImageManifestEntry = {
   upgraded_text?: string | null;
 };
 
-const baseCatalogItems: CatalogItem[] = [
+const legacyCardOverrides: CardItem[] = [
   {
     id: "card-strike",
     kind: "card",
@@ -133,39 +154,10 @@ const baseCatalogItems: CatalogItem[] = [
     cardType: "Power",
     cost: 1,
     rarity: "Uncommon"
-  },
-  {
-    id: "relic-burning-blood",
-    kind: "relic",
-    name: "Burning Blood",
-    text: "At the end of combat, heal 6 HP.",
-    tags: ["healing", "starter", "ironclad"],
-    rarity: "Starter"
-  },
-  {
-    id: "relic-vajra",
-    kind: "relic",
-    name: "Vajra",
-    text: "At the start of each combat, gain 1 Strength.",
-    tags: ["strength", "damage"],
-    rarity: "Common"
-  },
-  {
-    id: "potion-fire-potion",
-    kind: "potion",
-    name: "Fire Potion",
-    text: "Deal 20 damage.",
-    tags: ["damage"],
-    rarity: "Common"
-  },
-  {
-    id: "potion-strength-potion",
-    kind: "potion",
-    name: "Strength Potion",
-    text: "Gain 2 Strength.",
-    tags: ["strength"],
-    rarity: "Common"
-  },
+  }
+];
+
+const eventCatalogItems: EventItem[] = [
   {
     id: "event-neow",
     kind: "event",
@@ -184,7 +176,30 @@ const baseCatalogItems: CatalogItem[] = [
   }
 ];
 
-export const catalogItems: CatalogItem[] = applyCardImages(expandCardCatalog(baseCatalogItems, cardImageManifest), cardImageManifest);
+export const catalogItems: CatalogItem[] = applyCardImages(
+  [
+    ...mergeCardOverrides(generatedCards as CardItem[], legacyCardOverrides),
+    ...(generatedRelics as CatalogItem[]),
+    ...(generatedPotions as CatalogItem[]),
+    ...(generatedCharacters as CatalogItem[]),
+    ...eventCatalogItems
+  ],
+  cardImageManifest
+);
+
+function mergeCardOverrides(cards: CardItem[], overrides: CardItem[]): CardItem[] {
+  const overriddenNames = new Set(
+    overrides.flatMap((card) => [normalizeName(card.name), normalizeName(`${card.name} (${card.character})`)])
+  );
+  const generatedCardsByName = new Map(cards.map((card) => [normalizeName(card.name), card]));
+  const hydratedOverrides = overrides.map((card) => ({
+    ...generatedCardsByName.get(normalizeName(card.name)),
+    ...generatedCardsByName.get(normalizeName(`${card.name} (${card.character})`)),
+    ...card
+  }));
+
+  return [...hydratedOverrides, ...cards.filter((card) => !overriddenNames.has(normalizeName(card.name)))];
+}
 
 export function expandCardCatalog(items: CatalogItem[], manifest: readonly CardImageManifestEntry[]): CatalogItem[] {
   const existingCardImageKeys = new Set(
@@ -277,8 +292,20 @@ export function filterCatalog(items: CatalogItem[], filters: CatalogFilters): Ca
   });
 }
 
-function isCardItem(item: CatalogItem): item is CardItem {
-  return item.kind === "card";
+export function isCardItem(item: CatalogItem | undefined): item is CardItem {
+  return item?.kind === "card";
+}
+
+export function isRelicItem(item: CatalogItem | undefined): item is RelicItem {
+  return item?.kind === "relic";
+}
+
+export function isPotionItem(item: CatalogItem | undefined): item is PotionItem {
+  return item?.kind === "potion";
+}
+
+export function isCharacterItem(item: CatalogItem | undefined): item is CharacterItem {
+  return item?.kind === "character";
 }
 
 function findCardImageEntry(
@@ -361,10 +388,21 @@ function searchableValues(item: CatalogItem): string[] {
 
   if (isCardItem(item)) {
     values.push(item.character, item.rarity, item.cardType, String(item.cost));
+  } else if (isRelicItem(item) || isPotionItem(item)) {
+    values.push(item.rarity, item.character ?? "Any");
+  } else if (isCharacterItem(item)) {
+    values.push(
+      String(item.maxHp),
+      item.startingRelic,
+      item.bossRelicUpgrade ?? "",
+      ...item.startingDeck.map((entry) => entry.name),
+      ...item.uniqueRelics,
+      ...item.uniquePotions
+    );
   } else if (item.kind === "event") {
     values.push(item.act);
   } else {
-    values.push(item.rarity);
+    values.push();
   }
 
   return values;

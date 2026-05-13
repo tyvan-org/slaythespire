@@ -1,0 +1,202 @@
+[
+  {
+    "id": "character-ironclad",
+    "kind": "character",
+    "name": "Ironclad",
+    "text": "The remaining soldier of the Ironclads. Sold his soul to harness demonic energies.",
+    "tags": [
+      "ironclad",
+      "potion"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ironclad",
+    "image": "https://slaythespire.wiki.gg/images/Ironclad.png?8317e0",
+    "maxHp": 80,
+    "ascensionMaxHp": 75,
+    "startingRelic": "Burning Blood",
+    "bossRelicUpgrade": "Black Blood",
+    "startingDeck": [
+      {
+        "name": "Strike",
+        "count": 5
+      },
+      {
+        "name": "Defend",
+        "count": 4
+      },
+      {
+        "name": "Bash",
+        "count": 1
+      }
+    ],
+    "uniqueRelics": [
+      "Red Skull",
+      "Paper Phrog",
+      "Self-Forming Clay",
+      "Champion Belt",
+      "Charon's Ashes",
+      "Magic Flower",
+      "Black Blood",
+      "Mark of Pain",
+      "Runic Cube",
+      "Brimstone"
+    ],
+    "uniquePotions": [
+      "Blood Potion",
+      "Elixir",
+      "Heart of Iron"
+    ]
+  },
+  {
+    "id": "character-silent",
+    "kind": "character",
+    "name": "Silent",
+    "text": "A deadly huntress from the foglands. Eradicates foes with daggers and poisons.",
+    "tags": [
+      "silent",
+      "potion",
+      "poison"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Silent",
+    "image": "https://slaythespire.wiki.gg/images/Silent.png?4b447e",
+    "maxHp": 70,
+    "ascensionMaxHp": 66,
+    "startingRelic": "Ring of the Snake",
+    "bossRelicUpgrade": "Ring of the Serpent",
+    "startingDeck": [
+      {
+        "name": "Strike",
+        "count": 5
+      },
+      {
+        "name": "Defend",
+        "count": 5
+      },
+      {
+        "name": "Survivor",
+        "count": 1
+      },
+      {
+        "name": "Neutralize",
+        "count": 1
+      }
+    ],
+    "uniqueRelics": [
+      "Snecko Skull",
+      "Paper Krane",
+      "Ninja Scroll",
+      "Tough Bandages",
+      "Tingsha",
+      "The Specimen",
+      "Hovering Kite",
+      "Wrist Blade",
+      "Ring of the Serpent",
+      "Ring of the Snake",
+      "Twisted Funnel"
+    ],
+    "uniquePotions": [
+      "Poison Potion",
+      "Cunning Potion",
+      "Ghost in a Jar"
+    ]
+  },
+  {
+    "id": "character-defect",
+    "kind": "character",
+    "name": "Defect",
+    "text": "Combat automaton which became self-aware. Ancient technology allows manipulation of Orbs.",
+    "tags": [
+      "defect",
+      "focus",
+      "potion"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Defect",
+    "image": "https://slaythespire.wiki.gg/images/Defect.png?43d361",
+    "maxHp": 75,
+    "ascensionMaxHp": 71,
+    "startingRelic": "Cracked Core",
+    "bossRelicUpgrade": "Frozen Core",
+    "startingDeck": [
+      {
+        "name": "Strike",
+        "count": 4
+      },
+      {
+        "name": "Defend",
+        "count": 4
+      },
+      {
+        "name": "Zap",
+        "count": 1
+      },
+      {
+        "name": "Dualcast",
+        "count": 1
+      }
+    ],
+    "uniqueRelics": [
+      "Data Disk",
+      "Gold-Plated Cables",
+      "Symbiotic Virus",
+      "Emotion Chip",
+      "Frozen Core",
+      "Inserter",
+      "Nuclear Battery",
+      "Runic Capacitor"
+    ],
+    "uniquePotions": [
+      "Focus Potion",
+      "Potion of Capacity",
+      "Essence of Darkness"
+    ]
+  },
+  {
+    "id": "character-watcher",
+    "kind": "character",
+    "name": "Watcher",
+    "text": "A blind ascetic who has come to Evaluate the Spire. Master of the divine Stances.",
+    "tags": [
+      "watcher",
+      "potion",
+      "stance"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Watcher",
+    "image": "https://slaythespire.wiki.gg/images/Watcher.png?a007dd",
+    "maxHp": 72,
+    "ascensionMaxHp": 68,
+    "startingRelic": "Pure Water",
+    "bossRelicUpgrade": "Holy Water",
+    "startingDeck": [
+      {
+        "name": "Strike",
+        "count": 4
+      },
+      {
+        "name": "Defend",
+        "count": 4
+      },
+      {
+        "name": "Eruption",
+        "count": 1
+      },
+      {
+        "name": "Vigilance",
+        "count": 1
+      }
+    ],
+    "uniqueRelics": [
+      "Damaru",
+      "Duality",
+      "Teardrop Locket",
+      "Cloak Clasp",
+      "Golden Eye",
+      "Holy Water",
+      "Violet Lotus",
+      "Melange"
+    ],
+    "uniquePotions": [
+      "Bottled Miracle",
+      "Stance Potion",
+      "Ambrosia"
+    ]
+  }
+]

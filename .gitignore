@@ -1,4 +1,5 @@
 docs
+.cache/
 .worktrees/
 node_modules/
 dist/

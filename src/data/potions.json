@@ -1,0 +1,655 @@
+[
+  {
+    "id": "potion-ambrosia",
+    "kind": "potion",
+    "name": "Ambrosia",
+    "text": "Enter Divinity.",
+    "tags": [
+      "rare",
+      "watcher",
+      "stance"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ambrosia",
+    "image": "https://slaythespire.wiki.gg/images/Ambrosia.png?5d0e1c",
+    "rarity": "Rare",
+    "character": "Watcher"
+  },
+  {
+    "id": "potion-ancient-potion",
+    "kind": "potion",
+    "name": "Ancient Potion",
+    "text": "Gain 1 ( 2) Artifact.",
+    "upgradedText": "Gain 1 2 Artifact.",
+    "tags": [
+      "uncommon",
+      "any",
+      "artifact"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ancient_Potion",
+    "image": "https://slaythespire.wiki.gg/images/AncientPotion.png?fd6abd",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-attack-potion",
+    "kind": "potion",
+    "name": "Attack Potion",
+    "text": "Choose 1 of 3 random Attack cards to add ( two copies of it) to your hand. It costs ( They cost) 0 this turn.",
+    "upgradedText": "Choose 1 of 3 random Attack cards to add two copies of it to your hand. It costs They cost 0 this turn.",
+    "tags": [
+      "common",
+      "any",
+      "damage",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Attack_Potion",
+    "image": "https://slaythespire.wiki.gg/images/AttackPotion.png?3865be",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-blessing-of-the-forge",
+    "kind": "potion",
+    "name": "Blessing of the Forge",
+    "text": "Upgrade all cards in your hand for the rest of combat.",
+    "tags": [
+      "common",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Blessing_of_the_Forge",
+    "image": "https://slaythespire.wiki.gg/images/BlessingoftheForge.png?41a515",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-block-potion",
+    "kind": "potion",
+    "name": "Block Potion",
+    "text": "Gain 12 ( 24) Block.",
+    "upgradedText": "Gain 12 24 Block.",
+    "tags": [
+      "common",
+      "any",
+      "block"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Block_Potion",
+    "image": "https://slaythespire.wiki.gg/images/BlockPotion.png?18aa53",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-blood-potion",
+    "kind": "potion",
+    "name": "Blood Potion",
+    "text": "Heal for 20% ( 40%) of your Max HP.",
+    "upgradedText": "Heal for 20% 40% of your Max HP.",
+    "tags": [
+      "common",
+      "ironclad",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Blood_Potion",
+    "image": "https://slaythespire.wiki.gg/images/BloodPotion.png?c309c5",
+    "rarity": "Common",
+    "character": "Ironclad"
+  },
+  {
+    "id": "potion-bottled-miracle",
+    "kind": "potion",
+    "name": "Bottled Miracle",
+    "text": "Add 2 ( 4) Miracles to your hand.",
+    "upgradedText": "Add 2 4 Miracles to your hand.",
+    "tags": [
+      "common",
+      "watcher"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Bottled_Miracle",
+    "image": "https://slaythespire.wiki.gg/images/BottledMiracle.png?94e285",
+    "rarity": "Common",
+    "character": "Watcher"
+  },
+  {
+    "id": "potion-colorless-potion",
+    "kind": "potion",
+    "name": "Colorless Potion",
+    "text": "Choose 1 of 3 random Colorless cards to add ( 2 copies of) to your hand. It costs ( They cost) 0 this turn.",
+    "upgradedText": "Choose 1 of 3 random Colorless cards to add 2 copies of to your hand. It costs They cost 0 this turn.",
+    "tags": [
+      "common",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Colorless_Potion",
+    "image": "https://slaythespire.wiki.gg/images/ColorlessPotion.png?cb8939",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-cultist-potion",
+    "kind": "potion",
+    "name": "Cultist Potion",
+    "text": "Gain 1 ( 2) Ritual.",
+    "upgradedText": "Gain 1 2 Ritual.",
+    "tags": [
+      "rare",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Cultist_Potion",
+    "image": "https://slaythespire.wiki.gg/images/CultistPotion.png?ef0c3d",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "potion-cunning-potion",
+    "kind": "potion",
+    "name": "Cunning Potion",
+    "text": "Add 3 ( 6) Shivs+ to your hand.",
+    "upgradedText": "Add 3 6 Shivs+ to your hand.",
+    "tags": [
+      "uncommon",
+      "silent"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Cunning_Potion",
+    "image": "https://slaythespire.wiki.gg/images/CunningPotion.png?c91c63",
+    "rarity": "Uncommon",
+    "character": "Silent"
+  },
+  {
+    "id": "potion-dexterity-potion",
+    "kind": "potion",
+    "name": "Dexterity Potion",
+    "text": "Gain 2 ( 4) Dexterity.",
+    "upgradedText": "Gain 2 4 Dexterity.",
+    "tags": [
+      "common",
+      "any",
+      "dexterity"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Dexterity_Potion",
+    "image": "https://slaythespire.wiki.gg/images/DexterityPotion.png?24de00",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-distilled-chaos",
+    "kind": "potion",
+    "name": "Distilled Chaos",
+    "text": "Play the top 3 ( 6) cards of your draw pile.",
+    "upgradedText": "Play the top 3 6 cards of your draw pile.",
+    "tags": [
+      "uncommon",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Distilled_Chaos",
+    "image": "https://slaythespire.wiki.gg/images/DistilledChaos.png?e71b17",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-duplication-potion",
+    "kind": "potion",
+    "name": "Duplication Potion",
+    "text": "This turn, your next card is ( two cards are) played twice.",
+    "upgradedText": "This turn, your next card is two cards are played twice.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Duplication_Potion",
+    "image": "https://slaythespire.wiki.gg/images/DuplicationPotion.png?94e49d",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-elixir",
+    "kind": "potion",
+    "name": "Elixir",
+    "text": "Exhaust any number of cards in your hand.",
+    "tags": [
+      "uncommon",
+      "ironclad",
+      "exhaust"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Elixir",
+    "image": "https://slaythespire.wiki.gg/images/Elixir.png?b185d9",
+    "rarity": "Uncommon",
+    "character": "Ironclad"
+  },
+  {
+    "id": "potion-energy-potion",
+    "kind": "potion",
+    "name": "Energy Potion",
+    "text": "Gain 2 ( 4) Energy.",
+    "upgradedText": "Gain 2 4 Energy.",
+    "tags": [
+      "common",
+      "any",
+      "energy"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Energy_Potion",
+    "image": "https://slaythespire.wiki.gg/images/EnergyPotion.png?1b3b03",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-entropic-brew",
+    "kind": "potion",
+    "name": "Entropic Brew",
+    "text": "Fill all your empty potion slots with random potions.",
+    "tags": [
+      "rare",
+      "any",
+      "potion"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Entropic_Brew",
+    "image": "https://slaythespire.wiki.gg/images/EntropicBrew.png?7ce109",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "potion-essence-of-darkness",
+    "kind": "potion",
+    "name": "Essence of Darkness",
+    "text": "Channel 1 ( 2) Dark for each orb slot.",
+    "upgradedText": "Channel 1 2 Dark for each orb slot.",
+    "tags": [
+      "rare",
+      "defect"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Essence_of_Darkness",
+    "image": "https://slaythespire.wiki.gg/images/EssenceOfDarkness.png?7660c5",
+    "rarity": "Rare",
+    "character": "Defect"
+  },
+  {
+    "id": "potion-essence-of-steel",
+    "kind": "potion",
+    "name": "Essence of Steel",
+    "text": "Gain 4 ( 8) Plated Armor.",
+    "upgradedText": "Gain 4 8 Plated Armor.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Essence_of_Steel",
+    "image": "https://slaythespire.wiki.gg/images/EssenceofSteel.png?f34691",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-explosive-potion",
+    "kind": "potion",
+    "name": "Explosive Potion",
+    "text": "Deal 10 ( 20) damage to all enemies.",
+    "upgradedText": "Deal 10 20 damage to all enemies.",
+    "tags": [
+      "common",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Explosive_Potion",
+    "image": "https://slaythespire.wiki.gg/images/ExplosivePotion.png?59f61e",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-fairy-in-a-bottle",
+    "kind": "potion",
+    "name": "Fairy in a Bottle",
+    "text": "When you would die, heal to 30% ( 60%) of your Max HP instead and discard this potion.",
+    "upgradedText": "When you would die, heal to 30% 60% of your Max HP instead and discard this potion.",
+    "tags": [
+      "rare",
+      "any",
+      "healing",
+      "potion"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Fairy_in_a_Bottle",
+    "image": "https://slaythespire.wiki.gg/images/FairyinaBottle.png?79cb22",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "potion-fear-potion",
+    "kind": "potion",
+    "name": "Fear Potion",
+    "text": "Apply 3 ( 6) Vulnerable to target enemy.",
+    "upgradedText": "Apply 3 6 Vulnerable to target enemy.",
+    "tags": [
+      "common",
+      "any",
+      "vulnerable"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Fear_Potion",
+    "image": "https://slaythespire.wiki.gg/images/FearPotion.png?7ae539",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-fire-potion",
+    "kind": "potion",
+    "name": "Fire Potion",
+    "text": "Deal 20 ( 40) damage to target enemy.",
+    "upgradedText": "Deal 20 40 damage to target enemy.",
+    "tags": [
+      "common",
+      "any",
+      "damage"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Fire_Potion",
+    "image": "https://slaythespire.wiki.gg/images/FirePotion.png?c606de",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-flex-potion",
+    "kind": "potion",
+    "name": "Flex Potion",
+    "text": "Gain 5 ( 10) Strength. At the end of your turn, lose 5 ( 10) Strength.",
+    "upgradedText": "Gain 5 10 Strength. At the end of your turn, lose 5 10 Strength.",
+    "tags": [
+      "common",
+      "any",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Flex_Potion",
+    "image": "https://slaythespire.wiki.gg/images/FlexPotion.png?742e54",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-focus-potion",
+    "kind": "potion",
+    "name": "Focus Potion",
+    "text": "Gain 2 ( 4) Focus.",
+    "upgradedText": "Gain 2 4 Focus.",
+    "tags": [
+      "common",
+      "defect",
+      "focus"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Focus_Potion",
+    "image": "https://slaythespire.wiki.gg/images/FocusPotion.png?950a2f",
+    "rarity": "Common",
+    "character": "Defect"
+  },
+  {
+    "id": "potion-fruit-juice",
+    "kind": "potion",
+    "name": "Fruit Juice",
+    "text": "Gain 5 ( 10) Max HP.",
+    "upgradedText": "Gain 5 10 Max HP.",
+    "tags": [
+      "rare",
+      "any",
+      "healing"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Fruit_Juice",
+    "image": "https://slaythespire.wiki.gg/images/FruitJuice.png?c7e082",
+    "rarity": "Rare",
+    "character": "Any"
+  },
+  {
+    "id": "potion-gambler-s-brew",
+    "kind": "potion",
+    "name": "Gambler's Brew",
+    "text": "Discard any number of cards, then draw that many.",
+    "tags": [
+      "uncommon",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Gambler's_Brew",
+    "image": "https://slaythespire.wiki.gg/images/GamblersBrew.png?d503cc",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-ghost-in-a-jar",
+    "kind": "potion",
+    "name": "Ghost in a Jar",
+    "text": "Gain 1 ( 2) Intangible.",
+    "upgradedText": "Gain 1 2 Intangible.",
+    "tags": [
+      "rare",
+      "silent"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Ghost_in_a_Jar",
+    "image": "https://slaythespire.wiki.gg/images/GhostinaJar.png?b73f87",
+    "rarity": "Rare",
+    "character": "Silent"
+  },
+  {
+    "id": "potion-heart-of-iron",
+    "kind": "potion",
+    "name": "Heart of Iron",
+    "text": "Gain 6 ( 12) Metallicize.",
+    "upgradedText": "Gain 6 12 Metallicize.",
+    "tags": [
+      "rare",
+      "ironclad"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Heart_of_Iron",
+    "image": "https://slaythespire.wiki.gg/images/HeartofIron.png?2748c8",
+    "rarity": "Rare",
+    "character": "Ironclad"
+  },
+  {
+    "id": "potion-liquid-bronze",
+    "kind": "potion",
+    "name": "Liquid Bronze",
+    "text": "Gain 3 ( 6) Thorns.",
+    "upgradedText": "Gain 3 6 Thorns.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Liquid_Bronze",
+    "image": "https://slaythespire.wiki.gg/images/LiquidBronze.png?d14b46",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-liquid-memories",
+    "kind": "potion",
+    "name": "Liquid Memories",
+    "text": "Choose a card ( 2 cards) in your discard pile and return it to your hand. It costs ( They cost) 0 this turn.",
+    "upgradedText": "Choose a card 2 cards in your discard pile and return it to your hand. It costs They cost 0 this turn.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Liquid_Memories",
+    "image": "https://slaythespire.wiki.gg/images/LiquidMemories.png?c2a353",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-poison-potion",
+    "kind": "potion",
+    "name": "Poison Potion",
+    "text": "Apply 6 ( 12) Poison to target enemy.",
+    "upgradedText": "Apply 6 12 Poison to target enemy.",
+    "tags": [
+      "common",
+      "silent",
+      "poison"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Poison_Potion",
+    "image": "https://slaythespire.wiki.gg/images/PoisonPotion.png?dd014a",
+    "rarity": "Common",
+    "character": "Silent"
+  },
+  {
+    "id": "potion-potion-of-capacity",
+    "kind": "potion",
+    "name": "Potion of Capacity",
+    "text": "Gain 2 ( 4) Orb slots.",
+    "upgradedText": "Gain 2 4 Orb slots.",
+    "tags": [
+      "uncommon",
+      "defect"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Potion_of_Capacity",
+    "image": "https://slaythespire.wiki.gg/images/PotionOfCapacity.png?bbf6be",
+    "rarity": "Uncommon",
+    "character": "Defect"
+  },
+  {
+    "id": "potion-power-potion",
+    "kind": "potion",
+    "name": "Power Potion",
+    "text": "Choose 1 of 3 random Power cards to add ( two copies of it) to your hand. It costs ( They cost) 0 this turn.",
+    "upgradedText": "Choose 1 of 3 random Power cards to add two copies of it to your hand. It costs They cost 0 this turn.",
+    "tags": [
+      "common",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Power_Potion",
+    "image": "https://slaythespire.wiki.gg/images/PowerPotion.png?e979b4",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-regen-potion",
+    "kind": "potion",
+    "name": "Regen Potion",
+    "text": "Gain 5 ( 10) Regeneration.",
+    "upgradedText": "Gain 5 10 Regeneration.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Regen_Potion",
+    "image": "https://slaythespire.wiki.gg/images/RegenPotion.png?474343",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-skill-potion",
+    "kind": "potion",
+    "name": "Skill Potion",
+    "text": "Choose 1 of 3 random Skill cards to add ( two copies of) to your hand. It costs ( They cost) 0 this turn.",
+    "upgradedText": "Choose 1 of 3 random Skill cards to add two copies of to your hand. It costs They cost 0 this turn.",
+    "tags": [
+      "common",
+      "any",
+      "card-generation"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Skill_Potion",
+    "image": "https://slaythespire.wiki.gg/images/SkillPotion.png?b6ae4a",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-smoke-bomb",
+    "kind": "potion",
+    "name": "Smoke Bomb",
+    "text": "Escape from a non-boss combat. Receive no rewards.",
+    "tags": [
+      "uncommon",
+      "any"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Smoke_Bomb",
+    "image": "https://slaythespire.wiki.gg/images/SmokeBomb.png?3e3429",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-snecko-oil",
+    "kind": "potion",
+    "name": "Snecko Oil",
+    "text": "Draw 5 ( 10) Cards. Randomize the cost of cards in your hand",
+    "upgradedText": "Draw 5 10 Cards. Randomize the cost of cards in your hand",
+    "tags": [
+      "uncommon",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Snecko_Oil",
+    "image": "https://slaythespire.wiki.gg/images/SneckoOil.png?e50f6d",
+    "rarity": "Uncommon",
+    "character": "Any"
+  },
+  {
+    "id": "potion-speed-potion",
+    "kind": "potion",
+    "name": "Speed Potion",
+    "text": "Gain 5 ( 10) Dexterity. At the end of your turn, lose 5 ( 10) Dexterity.",
+    "upgradedText": "Gain 5 10 Dexterity. At the end of your turn, lose 5 10 Dexterity.",
+    "tags": [
+      "common",
+      "any",
+      "dexterity"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Speed_Potion",
+    "image": "https://slaythespire.wiki.gg/images/SpeedPotion.png?f82474",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-stance-potion",
+    "kind": "potion",
+    "name": "Stance Potion",
+    "text": "Enter Calm or Wrath.",
+    "tags": [
+      "uncommon",
+      "watcher",
+      "stance"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Stance_Potion",
+    "image": "https://slaythespire.wiki.gg/images/StancePotion.png?d6d727",
+    "rarity": "Uncommon",
+    "character": "Watcher"
+  },
+  {
+    "id": "potion-strength-potion",
+    "kind": "potion",
+    "name": "Strength Potion",
+    "text": "Gain 2 ( 4) Strength.",
+    "upgradedText": "Gain 2 4 Strength.",
+    "tags": [
+      "common",
+      "any",
+      "strength"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Strength_Potion",
+    "image": "https://slaythespire.wiki.gg/images/StrengthPotion.png?182d6f",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-swift-potion",
+    "kind": "potion",
+    "name": "Swift Potion",
+    "text": "Draw 3 ( 6) cards.",
+    "upgradedText": "Draw 3 6 cards.",
+    "tags": [
+      "common",
+      "any",
+      "draw"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Swift_Potion",
+    "image": "https://slaythespire.wiki.gg/images/SwiftPotion.png?dfc570",
+    "rarity": "Common",
+    "character": "Any"
+  },
+  {
+    "id": "potion-weak-potion",
+    "kind": "potion",
+    "name": "Weak Potion",
+    "text": "Apply 3 ( 6) Weak to target enemy.",
+    "upgradedText": "Apply 3 6 Weak to target enemy.",
+    "tags": [
+      "common",
+      "any",
+      "weak"
+    ],
+    "wikiUrl": "https://slaythespire.wiki.gg/wiki/Weak_Potion",
+    "image": "https://slaythespire.wiki.gg/images/WeakPotion.png?91132a",
+    "rarity": "Common",
+    "character": "Any"
+  }
+]

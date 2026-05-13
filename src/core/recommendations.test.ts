@@ -3,7 +3,7 @@ import { catalogItems } from "./catalog";
 import { getRunRecommendations } from "./recommendations";
 import { parseRunStateJson } from "./runState";
 
-function parsedRun(deck: string[], hp = 70) {
+function parsedRun(deck: string[], hp = 70, relics = ["Burning Blood"], potions: string[] = []) {
   const result = parseRunStateJson(
     JSON.stringify({
       character: "Ironclad",
@@ -13,8 +13,8 @@ function parsedRun(deck: string[], hp = 70) {
       maxHp: 80,
       gold: 99,
       deck,
-      relics: ["Burning Blood"],
-      potions: [],
+      relics,
+      potions,
       availableChoices: ["Shrug It Off", "Inflame", "Pommel Strike"]
     }),
     catalogItems
@@ -44,5 +44,25 @@ describe("getRunRecommendations", () => {
 
     expect(recommendations[0].priority).toBe("high");
     expect(recommendations[0].explanation).toContain("low HP");
+  });
+
+  it("warns when Sozu blocks potion rewards", () => {
+    const recommendations = getRunRecommendations(parsedRun(["Strike", "Defend", "Bash"], 70, ["Sozu"]));
+
+    expect(recommendations.some((item) => item.title.includes("Potion rewards"))).toBe(true);
+  });
+
+  it("values potion inventory with Sacred Bark", () => {
+    const recommendations = getRunRecommendations(
+      parsedRun(["Strike", "Defend", "Bash"], 70, ["Sacred Bark"], ["Fire Potion"])
+    );
+
+    expect(recommendations.some((item) => item.title.includes("Potion value"))).toBe(true);
+  });
+
+  it("does not warn about expensive cards when energy relics help the curve", () => {
+    const recommendations = getRunRecommendations(parsedRun(["Bash", "Bash", "Bash"], 70, ["Coffee Dripper"]));
+
+    expect(recommendations.some((item) => item.title.includes("energy curve"))).toBe(false);
   });
 });

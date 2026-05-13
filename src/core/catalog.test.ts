@@ -9,6 +9,18 @@ import {
 } from "./catalog";
 
 describe("catalog", () => {
+  it("loads generated wiki catalog data", () => {
+    expect(catalogItems.filter((item) => item.kind === "card").length).toBeGreaterThanOrEqual(370);
+    expect(catalogItems.filter((item) => item.kind === "relic").length).toBeGreaterThanOrEqual(170);
+    expect(catalogItems.filter((item) => item.kind === "potion").length).toBeGreaterThanOrEqual(40);
+    expect(catalogItems.filter((item) => item.kind === "character").map((item) => item.name)).toEqual([
+      "Ironclad",
+      "Silent",
+      "Defect",
+      "Watcher"
+    ]);
+  });
+
   it("includes seed data for cards, relics, potions, and events", () => {
     expect(catalogItems.some((item) => item.kind === "card" && item.name === "Shrug It Off")).toBe(true);
     expect(catalogItems.filter((item) => item.kind === "card")).toHaveLength(370);
@@ -197,5 +209,13 @@ describe("catalog", () => {
         upgradedText: "Deal 10 damage. Apply 3 Vulnerable."
       })
     );
+  });
+
+  it("normalizes generated cards with wiki URLs and image paths", () => {
+    const cards = catalogItems.filter((item) => item.kind === "card");
+
+    expect(cards.every((card) => card.wikiUrl?.startsWith("https://slaythespire.wiki.gg/wiki/"))).toBe(true);
+    expect(cards.every((card) => Number.isInteger(card.cost))).toBe(true);
+    expect(cards.every((card) => card.images?.normal)).toBe(true);
   });
 });

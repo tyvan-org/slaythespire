@@ -1,4 +1,4 @@
-import { type CardItem, type CatalogItem, catalogItems } from "./catalog";
+import { type CardItem, type CatalogItem, catalogItems, isPotionItem, isRelicItem } from "./catalog";
 import { type CurrentRunState, type RunEntry } from "./runState";
 
 export type RecommendationPriority = "low" | "medium" | "high";
@@ -15,9 +15,12 @@ type CardMatcher = (card: CardItem) => boolean;
 
 export function getRunRecommendations(run: CurrentRunState): Recommendation[] {
   const knownDeckCards = run.deck.map((entry) => entry.catalogItem).filter(isCardItem);
+  const knownRelics = run.relics.map((entry) => entry.catalogItem).filter(isRelicItem);
+  const knownPotions = run.potions.map((entry) => entry.catalogItem).filter(isPotionItem);
   const recommendations: Recommendation[] = [];
   const defensiveCards = knownDeckCards.filter(isDefensiveCard);
   const lowHp = run.hp / run.maxHp < 0.35;
+  const hasEnergyRelic = knownRelics.some((relic) => relic.tags.includes("energy"));
 
   if (knownDeckCards.length > 0 && defensiveCards.length / knownDeckCards.length < 0.35) {
     recommendations.push({
@@ -41,13 +44,36 @@ export function getRunRecommendations(run: CurrentRunState): Recommendation[] {
     });
   }
 
-  if (averageCost(knownDeckCards) > 1.25) {
+  if (averageCost(knownDeckCards) > 1.25 && !hasEnergyRelic) {
     recommendations.push({
       title: "Watch the energy curve",
       priority: "low",
       scoreImpact: 50,
       relatedItemIds: relatedItemIds(run, (card) => card.cost <= 1),
       explanation: "The known cards are leaning expensive, so cheaper plays or draw can smooth turns."
+    });
+  }
+
+  if (knownRelics.some((relic) => relic.name === "Sozu")) {
+    recommendations.push({
+      title: "Potion rewards are blocked",
+      priority: "medium",
+      scoreImpact: 65,
+      relatedItemIds: knownRelics.filter((relic) => relic.name === "Sozu").map((relic) => relic.id),
+      explanation: "Sozu gives energy but prevents future potion pickups, so route and spend potions with that limit in mind."
+    });
+  }
+
+  if (knownRelics.some((relic) => relic.name === "Sacred Bark") && knownPotions.length > 0) {
+    recommendations.push({
+      title: "Potion value is doubled",
+      priority: "medium",
+      scoreImpact: 68,
+      relatedItemIds: [
+        ...knownRelics.filter((relic) => relic.name === "Sacred Bark").map((relic) => relic.id),
+        ...knownPotions.map((potion) => potion.id)
+      ],
+      explanation: "Sacred Bark doubles potion effects, so current potions can solve tougher elite or boss turns."
     });
   }
 

@@ -1,12 +1,28 @@
-import { useMemo, useState } from "react";
-import { type CardItem, catalogItems, normalizeName } from "./core/catalog";
+import { type ChangeEvent, useMemo, useState } from "react";
+import {
+  type CardItem,
+  type CatalogItem,
+  type CharacterItem,
+  type PotionItem,
+  type RelicItem,
+  catalogItems,
+  isCardItem,
+  isCharacterItem,
+  isPotionItem,
+  isRelicItem,
+  normalizeName
+} from "./core/catalog";
 import { type Recommendation, getRunRecommendations } from "./core/recommendations";
 import { type CurrentRunState, parseRunStateJson } from "./core/runState";
+import metadata from "./data/metadata.json";
 
 type ActiveTab = "wiki" | "run-helper";
+type CatalogKindFilter = "card" | "relic" | "character" | "potion";
 type RarityFilter = "All" | CardItem["rarity"];
+type RelicRarityFilter = "All" | RelicItem["rarity"];
 type TypeFilter = "All" | CardItem["cardType"];
 type ColorFilter = "All" | CardItem["character"];
+type AvailabilityFilter = "All" | "Any" | "Ironclad" | "Silent" | "Defect" | "Watcher";
 type AnalysisState =
   | { status: "idle"; errors: string[]; warnings: string[]; recommendations: Recommendation[]; run?: CurrentRunState }
   | { status: "error"; errors: string[]; warnings: string[]; recommendations: Recommendation[]; run?: CurrentRunState }
@@ -30,16 +46,41 @@ const defaultRunJson = JSON.stringify(
 );
 
 const cardItems = catalogItems.filter((item): item is CardItem => item.kind === "card");
+const relicItems = catalogItems.filter(isRelicItem);
+const potionItems = catalogItems.filter(isPotionItem);
+const characterItems = catalogItems.filter(isCharacterItem);
 const rarityOptions: RarityFilter[] = ["All", "Starter", "Common", "Uncommon", "Rare", "Special", "Curse", "Unknown"];
+const relicRarityOptions: RelicRarityFilter[] = [
+  "All",
+  "Starter",
+  "Common",
+  "Uncommon",
+  "Rare",
+  "Boss",
+  "Shop",
+  "Event",
+  "Special",
+  "Blight"
+];
 const typeOptions: TypeFilter[] = ["All", "Attack", "Skill", "Power", "Status", "Curse", "Unknown"];
 const colorOptions: ColorFilter[] = ["All", "Ironclad", "Silent", "Defect", "Watcher", "Colorless", "Curse"];
+const availabilityOptions: AvailabilityFilter[] = ["All", "Any", "Ironclad", "Silent", "Defect", "Watcher"];
+const catalogKindOptions: { value: CatalogKindFilter; label: string }[] = [
+  { value: "card", label: "Cards" },
+  { value: "relic", label: "Relics" },
+  { value: "character", label: "Characters" },
+  { value: "potion", label: "Potions" }
+];
 
 function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("wiki");
+  const [activeCatalogKind, setActiveCatalogKind] = useState<CatalogKindFilter>("card");
   const [searchQuery, setSearchQuery] = useState("");
   const [rarityFilter, setRarityFilter] = useState<RarityFilter>("All");
+  const [relicRarityFilter, setRelicRarityFilter] = useState<RelicRarityFilter>("All");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("All");
   const [colorFilter, setColorFilter] = useState<ColorFilter>("All");
+  const [availabilityFilter, setAvailabilityFilter] = useState<AvailabilityFilter>("All");
   const [runJson, setRunJson] = useState(defaultRunJson);
   const [analysis, setAnalysis] = useState<AnalysisState>({
     status: "idle",
@@ -48,39 +89,55 @@ function App() {
     recommendations: []
   });
 
-  const visibleCards = useMemo(() => {
+  const visibleCatalogItems = useMemo(() => {
     const normalizedQuery = normalizeName(searchQuery);
 
-    return cardItems.filter((card) => {
-      const searchableText = [getDisplayName(card), card.name, card.text, card.character, card.cardType, card.rarity, ...card.tags]
-        .map(normalizeName)
-        .join(" ");
+    return catalogItems.filter((item) => {
+      if (item.kind !== activeCatalogKind) {
+        return false;
+      }
+
+      const searchableText = searchableValues(item).map(normalizeName).join(" ");
 
       if (normalizedQuery && !searchableText.includes(normalizedQuery)) {
         return false;
       }
 
-      if (rarityFilter !== "All" && card.rarity !== rarityFilter) {
+      if (isCardItem(item) && rarityFilter !== "All" && item.rarity !== rarityFilter) {
         return false;
       }
 
-      if (typeFilter !== "All" && card.cardType !== typeFilter) {
+      if (isCardItem(item) && typeFilter !== "All" && item.cardType !== typeFilter) {
         return false;
       }
 
-      if (colorFilter !== "All" && card.character !== colorFilter) {
+      if (isCardItem(item) && colorFilter !== "All" && item.character !== colorFilter) {
+        return false;
+      }
+
+      if (isRelicItem(item) && relicRarityFilter !== "All" && item.rarity !== relicRarityFilter) {
+        return false;
+      }
+
+      if (isPotionItem(item) && rarityFilter !== "All" && item.rarity !== rarityFilter) {
+        return false;
+      }
+
+      if ((isRelicItem(item) || isPotionItem(item)) && availabilityFilter !== "All" && item.character !== availabilityFilter) {
         return false;
       }
 
       return true;
     });
-  }, [colorFilter, rarityFilter, searchQuery, typeFilter]);
+  }, [activeCatalogKind, availabilityFilter, colorFilter, rarityFilter, relicRarityFilter, searchQuery, typeFilter]);
 
   function resetFilters() {
     setSearchQuery("");
     setRarityFilter("All");
+    setRelicRarityFilter("All");
     setTypeFilter("All");
     setColorFilter("All");
+    setAvailabilityFilter("All");
   }
 
   function analyzeRun() {
@@ -98,6 +155,33 @@ function App() {
       recommendations: getRunRecommendations(parsed.value),
       run: parsed.value
     });
+  }
+
+  function handleRunFileUpload(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.addEventListener("load", () => {
+      setRunJson(typeof reader.result === "string" ? reader.result : "");
+      setAnalysis({ status: "idle", errors: [], warnings: [], recommendations: [] });
+    });
+
+    reader.addEventListener("error", () => {
+      setAnalysis({
+        status: "error",
+        errors: ["Could not read the selected run file."],
+        warnings: [],
+        recommendations: []
+      });
+    });
+
+    reader.readAsText(file);
+    event.target.value = "";
   }
 
   return (
@@ -129,6 +213,9 @@ function App() {
 
         <div className="sidebar-summary">
           <span>{cardItems.length} cards</span>
+          <span>{relicItems.length} relics</span>
+          <span>{potionItems.length} potions</span>
+          <span>{characterItems.length} characters</span>
           <span>{analysis.recommendations.length} recommendations</span>
         </div>
       </header>
@@ -136,80 +223,113 @@ function App() {
       <main className="workspace">
         {activeTab === "wiki" ? (
           <section className="wiki-view" aria-label="Wiki catalog">
-            <form className="filter-bar" aria-label="Card filters">
+            <form className="filter-bar" aria-label="Catalog filters">
+              <div className="kind-switcher" aria-label="Catalog sections">
+                {catalogKindOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={activeCatalogKind === option.value ? "kind-button active" : "kind-button"}
+                    aria-pressed={activeCatalogKind === option.value}
+                    onClick={() => {
+                      setActiveCatalogKind(option.value);
+                      resetFilters();
+                    }}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search for a card"
-                aria-label="Search for a card"
+                placeholder={searchPlaceholder(activeCatalogKind)}
+                aria-label={searchPlaceholder(activeCatalogKind)}
               />
 
-              <label className="select-field">
-                <span>Rarity:</span>
-                <select
-                  value={rarityFilter}
-                  onChange={(event) => setRarityFilter(event.target.value as RarityFilter)}
-                  aria-label="Rarity"
-                >
-                  {rarityOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              {activeCatalogKind === "card" ? (
+                <>
+                  <RaritySelect value={rarityFilter} options={rarityOptions} onChange={setRarityFilter} />
+                  <label className="select-field">
+                    <span>Type:</span>
+                    <select
+                      value={typeFilter}
+                      onChange={(event) => setTypeFilter(event.target.value as TypeFilter)}
+                      aria-label="Type"
+                    >
+                      {typeOptions.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
 
-              <label className="select-field">
-                <span>Type:</span>
-                <select
-                  value={typeFilter}
-                  onChange={(event) => setTypeFilter(event.target.value as TypeFilter)}
-                  aria-label="Type"
-                >
-                  {typeOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  <label className="select-field">
+                    <span>Color:</span>
+                    <select
+                      value={colorFilter}
+                      onChange={(event) => setColorFilter(event.target.value as ColorFilter)}
+                      aria-label="Color"
+                    >
+                      {colorOptions.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </>
+              ) : null}
 
-              <label className="select-field">
-                <span>Color:</span>
-                <select
-                  value={colorFilter}
-                  onChange={(event) => setColorFilter(event.target.value as ColorFilter)}
-                  aria-label="Color"
-                >
-                  {colorOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              {activeCatalogKind === "relic" ? (
+                <>
+                  <RaritySelect value={relicRarityFilter} options={relicRarityOptions} onChange={setRelicRarityFilter} />
+                  <AvailabilitySelect value={availabilityFilter} onChange={setAvailabilityFilter} />
+                </>
+              ) : null}
+
+              {activeCatalogKind === "potion" ? (
+                <>
+                  <RaritySelect value={rarityFilter} options={rarityOptions} onChange={setRarityFilter} />
+                  <AvailabilitySelect value={availabilityFilter} onChange={setAvailabilityFilter} />
+                </>
+              ) : null}
 
               <button type="button" className="reset-button" onClick={resetFilters}>
                 Reset All Filters
               </button>
             </form>
 
-            <section className="card-results" aria-label="Card results">
-              {visibleCards.length > 0 ? (
-                <ul aria-label="Card results">
-                  {visibleCards.map((card) => (
-                    <CardRow key={card.id} card={card} />
+            <section className="card-results" aria-label="Catalog results">
+              {visibleCatalogItems.length > 0 ? (
+                <ul aria-label="Catalog results">
+                  {visibleCatalogItems.map((item) => (
+                    <CatalogRow key={item.id} item={item} />
                   ))}
                 </ul>
               ) : (
-                <p className="empty-state">No cards match the current filters.</p>
+                <p className="empty-state">No items match the current filters.</p>
               )}
             </section>
+
+            <p className="catalog-attribution">
+              Data from{" "}
+              <a href="https://slaythespire.wiki.gg/" target="_blank" rel="noreferrer">
+                {metadata.source}
+              </a>{" "}
+              under {metadata.license}.
+            </p>
           </section>
         ) : (
           <section className="run-helper-view" aria-label="Run helper">
             <div className="run-editor">
+              <label className="file-upload">
+                <span>Upload run file</span>
+                <input type="file" accept=".run,.json,application/json,text/plain" onChange={handleRunFileUpload} />
+              </label>
               <label htmlFor="run-json">Current run JSON</label>
               <textarea
                 id="run-json"
@@ -289,6 +409,131 @@ function CardRow({ card }: { card: CardItem }) {
   );
 }
 
+function CatalogRow({ item }: { item: CatalogItem }) {
+  if (isCardItem(item)) {
+    return <CardRow card={item} />;
+  }
+
+  if (isRelicItem(item)) {
+    return <RelicRow relic={item} />;
+  }
+
+  if (isPotionItem(item)) {
+    return <PotionRow potion={item} />;
+  }
+
+  if (isCharacterItem(item)) {
+    return <CharacterRow character={item} />;
+  }
+
+  return null;
+}
+
+function RelicRow({ relic }: { relic: RelicItem }) {
+  return (
+    <li>
+      <article className="catalog-row" aria-label={relic.name}>
+        {relic.image ? <img src={relic.image} alt={`${relic.name} relic`} className="item-image" /> : null}
+        <div className="card-copy">
+          <h2>{relic.name}</h2>
+          <p className="card-meta">
+            {relic.rarity} - {relic.character ?? "Any"}
+          </p>
+          <p className="card-text">{renderCardText(relic.text)}</p>
+          {relic.flavorText ? <p className="flavor-text">{relic.flavorText}</p> : null}
+        </div>
+      </article>
+    </li>
+  );
+}
+
+function PotionRow({ potion }: { potion: PotionItem }) {
+  return (
+    <li>
+      <article className="catalog-row" aria-label={potion.name}>
+        {potion.image ? <img src={potion.image} alt={`${potion.name} potion`} className="item-image" /> : null}
+        <div className="card-copy">
+          <h2>{potion.name}</h2>
+          <p className="card-meta">
+            {potion.rarity} - {potion.character ?? "Any"}
+          </p>
+          <p className="card-text">{renderCardText(potion.text)}</p>
+          {potion.upgradedText && potion.upgradedText !== potion.text ? (
+            <p className="card-text">
+              <strong>Sacred Bark:</strong> {renderCardText(potion.upgradedText)}
+            </p>
+          ) : null}
+        </div>
+      </article>
+    </li>
+  );
+}
+
+function CharacterRow({ character }: { character: CharacterItem }) {
+  return (
+    <li>
+      <article className="catalog-row" aria-label={character.name}>
+        {character.image ? <img src={character.image} alt={`${character.name}`} className="character-image" /> : null}
+        <div className="card-copy">
+          <h2>{character.name}</h2>
+          <p className="card-meta">
+            {character.maxHp} HP - {character.startingRelic}
+          </p>
+          <p className="card-text">{character.text}</p>
+          <p className="card-text">
+            Starting deck: {character.startingDeck.map((entry) => `${entry.name} x${entry.count}`).join(", ")}
+          </p>
+          <p className="card-text">Unique potions: {character.uniquePotions.join(", ")}</p>
+        </div>
+      </article>
+    </li>
+  );
+}
+
+function RaritySelect<T extends string>({
+  value,
+  options,
+  onChange
+}: {
+  value: T;
+  options: T[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <label className="select-field">
+      <span>Rarity:</span>
+      <select value={value} onChange={(event) => onChange(event.target.value as T)} aria-label="Rarity">
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function AvailabilitySelect({
+  value,
+  onChange
+}: {
+  value: AvailabilityFilter;
+  onChange: (value: AvailabilityFilter) => void;
+}) {
+  return (
+    <label className="select-field">
+      <span>Available:</span>
+      <select value={value} onChange={(event) => onChange(event.target.value as AvailabilityFilter)} aria-label="Available">
+        {availabilityOptions.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 function RunSummary({ run, recommendations }: { run: CurrentRunState; recommendations: Recommendation[] }) {
   return (
     <>
@@ -313,6 +558,11 @@ function RunSummary({ run, recommendations }: { run: CurrentRunState; recommenda
         </div>
       </div>
 
+      <div className="run-inventory" aria-label="Recognized inventory">
+        <InventoryGroup title="Relics" entries={run.relics} />
+        <InventoryGroup title="Potions" entries={run.potions} />
+      </div>
+
       <div className="recommendation-list" aria-label="Recommendations">
         {recommendations.length > 0 ? (
           recommendations.map((recommendation) => (
@@ -332,12 +582,68 @@ function RunSummary({ run, recommendations }: { run: CurrentRunState; recommenda
   );
 }
 
+function InventoryGroup({ title, entries }: { title: string; entries: CurrentRunState["relics"] }) {
+  const knownEntries = entries.filter((entry) => entry.catalogItem);
+
+  return (
+    <section>
+      <h2>{title}</h2>
+      {knownEntries.length > 0 ? (
+        <ul>
+          {knownEntries.map((entry) => (
+            <li key={`${title}-${entry.name}`}>{entry.catalogItem?.name ?? entry.name}</li>
+          ))}
+        </ul>
+      ) : (
+        <p className="empty-state">None recognized.</p>
+      )}
+    </section>
+  );
+}
+
 function getDisplayName(card: CardItem): string {
   if (card.rarity === "Starter" && (card.name === "Defend" || card.name === "Strike")) {
     return `${card.name} (${card.character})`;
   }
 
   return card.name;
+}
+
+function searchPlaceholder(kind: CatalogKindFilter): string {
+  switch (kind) {
+    case "relic":
+      return "Search for a relic";
+    case "character":
+      return "Search for a character";
+    case "potion":
+      return "Search for a potion";
+    case "card":
+    default:
+      return "Search for a card";
+  }
+}
+
+function searchableValues(item: CatalogItem): string[] {
+  const values = [item.name, item.text, item.kind, ...item.tags];
+
+  if (isCardItem(item)) {
+    values.push(getDisplayName(item), item.character, item.cardType, item.rarity);
+  } else if (isRelicItem(item)) {
+    values.push(item.rarity, item.character ?? "Any", item.flavorText ?? "");
+  } else if (isPotionItem(item)) {
+    values.push(item.rarity, item.character ?? "Any", item.upgradedText ?? "");
+  } else if (isCharacterItem(item)) {
+    values.push(
+      String(item.maxHp),
+      item.startingRelic,
+      item.bossRelicUpgrade ?? "",
+      ...item.startingDeck.map((entry) => entry.name),
+      ...item.uniqueRelics,
+      ...item.uniquePotions
+    );
+  }
+
+  return values;
 }
 
 function renderCardText(text: string) {

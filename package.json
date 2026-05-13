@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "import:wiki": "node scripts/wiki-import/buildCatalogData.mjs",
+    "import:wiki:cache": "node scripts/wiki-import/fetchWikiPages.mjs",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest"
   },
@@ -14,10 +16,11 @@
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.2.1",
     "@testing-library/jest-dom": "^6.4.2",
     "@testing-library/react": "^14.2.2",
     "@testing-library/user-event": "^14.5.2",
+    "@vitejs/plugin-react": "^4.2.1",
+    "cheerio": "^1.2.0",
     "jsdom": "^24.0.0",
     "typescript": "^5.4.5",
     "vite": "^5.2.0",

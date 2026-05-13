@@ -1,15 +1,20 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import App from "./App";
 
 describe("App", () => {
-  it("renders the original shell with the wiki card content", () => {
+  it("opens as an empty RUN file workbench", () => {
     render(<App />);
 
     expect(screen.getByRole("heading", { name: "Spire Guide" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Wiki Catalog" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "Run Helper" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("region", { name: "Run helper" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Wiki evidence" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Upload .run file")).toBeInTheDocument();
+    expect(screen.getByLabelText("RUN file contents")).toHaveValue("");
+    expect(screen.queryByLabelText("Current run JSON")).not.toBeInTheDocument();
+    expect(screen.queryByText("Add reliable block")).not.toBeInTheDocument();
+    expect(screen.getByText("Paste or upload a .run file to begin.")).toBeInTheDocument();
     expect(screen.getByText("370 cards")).toBeInTheDocument();
     expect(screen.getByText("193 relics")).toBeInTheDocument();
     expect(screen.getByText("42 potions")).toBeInTheDocument();
@@ -45,6 +50,25 @@ describe("App", () => {
 
     await user.click(screen.getByRole("button", { name: "Characters" }));
     expect(screen.getByRole("article", { name: "Ironclad" })).toBeInTheDocument();
+  });
+
+  it("shows run helper and wiki evidence together", () => {
+    render(<App />);
+
+    expect(screen.queryByRole("button", { name: "Wiki Catalog" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Run Helper" })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Run helper" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Wiki evidence" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cards" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("article", { name: "Bash" })).toBeInTheDocument();
+  });
+
+  it("renders catalog entries as visual wiki tiles", () => {
+    render(<App />);
+
+    expect(screen.getByRole("list", { name: "Wiki evidence results" })).toHaveClass("wiki-tile-grid");
+    expect(screen.getByRole("article", { name: "Bash" })).toHaveClass("wiki-tile", "card-tile");
+    expect(screen.getByRole("img", { name: "Bash card art" })).toHaveClass("card-image");
   });
 
   it("filters against the full card manifest", async () => {
@@ -93,12 +117,39 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Run Helper" }));
-    await user.clear(screen.getByLabelText("Current run JSON"));
-    await user.type(
-      screen.getByLabelText("Current run JSON"),
-      literalKeyboardInput(
-        JSON.stringify({
+    fireEvent.change(
+      screen.getByLabelText("RUN file contents"),
+      {
+        target: {
+          value: JSON.stringify({
+            character: "Ironclad",
+            act: 1,
+            floor: 5,
+            hp: 18,
+            maxHp: 80,
+            gold: 99,
+            deck: ["Strike", "Strike", "Bash"],
+            relics: ["Burning Blood"],
+            potions: ["Fire Potion"],
+            availableChoices: ["Shrug It Off", "Inflame"]
+          })
+        }
+      }
+    );
+    await user.click(screen.getByRole("button", { name: "Analyze Run" }));
+
+    expect(screen.getByText("Add reliable block")).toBeInTheDocument();
+    expect(screen.getByText("Burning Blood")).toBeInTheDocument();
+    expect(screen.getByText("Fire Potion")).toBeInTheDocument();
+  });
+
+  it("focuses wiki evidence from a recommendation", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText("RUN file contents"), {
+      target: {
+        value: JSON.stringify({
           character: "Ironclad",
           act: 1,
           floor: 5,
@@ -110,13 +161,27 @@ describe("App", () => {
           potions: ["Fire Potion"],
           availableChoices: ["Shrug It Off", "Inflame"]
         })
-      )
-    );
+      }
+    });
     await user.click(screen.getByRole("button", { name: "Analyze Run" }));
+    await user.click(screen.getByRole("button", { name: "Add reliable block" }));
 
-    expect(screen.getByText("Add reliable block")).toBeInTheDocument();
-    expect(screen.getByText("Burning Blood")).toBeInTheDocument();
-    expect(screen.getByText("Fire Potion")).toBeInTheDocument();
+    expect(screen.getByText("Focused by: Add reliable block")).toBeInTheDocument();
+    expect(screen.getByRole("article", { name: "Shrug It Off" })).toHaveClass("focused");
+    expect(screen.queryByRole("article", { name: "Inflame" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Clear focus" }));
+    expect(screen.queryByText("Focused by: Add reliable block")).not.toBeInTheDocument();
+    expect(screen.getByRole("article", { name: "Inflame" })).toBeInTheDocument();
+  });
+
+  it("uses the dark workbench shell classes", () => {
+    render(<App />);
+
+    expect(document.querySelector(".app-shell")).toBeInTheDocument();
+    expect(document.querySelector(".workbench")).toBeInTheDocument();
+    expect(document.querySelector(".run-helper-pane")).toBeInTheDocument();
+    expect(document.querySelector(".wiki-evidence-pane")).toBeInTheDocument();
   });
 
   it("loads an uploaded official run file into the run helper", async () => {
@@ -140,20 +205,16 @@ describe("App", () => {
 
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Run Helper" }));
-    await user.upload(screen.getByLabelText("Upload run file"), officialRunFile);
+    await user.upload(screen.getByLabelText("Upload .run file"), officialRunFile);
 
     await waitFor(() =>
-      expect((screen.getByLabelText("Current run JSON") as HTMLTextAreaElement).value).toContain("DEFECT")
+      expect((screen.getByLabelText("RUN file contents") as HTMLTextAreaElement).value).toContain("DEFECT")
     );
 
     await user.click(screen.getByRole("button", { name: "Analyze Run" }));
 
-    expect(screen.getByText("Defect")).toBeInTheDocument();
-    expect(screen.getByText("16")).toBeInTheDocument();
+    const runHelper = screen.getByRole("region", { name: "Run helper" });
+    expect(within(runHelper).getByText("Defect")).toBeInTheDocument();
+    expect(within(runHelper).getByText("16")).toBeInTheDocument();
   });
 });
-
-function literalKeyboardInput(value: string): string {
-  return value.replace(/[{\[]/g, (character) => `${character}${character}`);
-}

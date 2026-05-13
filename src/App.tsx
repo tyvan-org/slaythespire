@@ -16,7 +16,6 @@ import { type Recommendation, getRunRecommendations } from "./core/recommendatio
 import { type CurrentRunState, parseRunStateJson } from "./core/runState";
 import metadata from "./data/metadata.json";
 
-type ActiveTab = "wiki" | "run-helper";
 type CatalogKindFilter = "card" | "relic" | "character" | "potion";
 type RarityFilter = "All" | CardItem["rarity"];
 type RelicRarityFilter = "All" | RelicItem["rarity"];
@@ -28,22 +27,7 @@ type AnalysisState =
   | { status: "error"; errors: string[]; warnings: string[]; recommendations: Recommendation[]; run?: CurrentRunState }
   | { status: "ready"; errors: string[]; warnings: string[]; recommendations: Recommendation[]; run: CurrentRunState };
 
-const defaultRunJson = JSON.stringify(
-  {
-    character: "Ironclad",
-    act: 1,
-    floor: 5,
-    hp: 18,
-    maxHp: 80,
-    gold: 99,
-    deck: ["Strike", "Strike", "Bash"],
-    relics: ["Burning Blood"],
-    potions: [],
-    availableChoices: ["Shrug It Off", "Inflame"]
-  },
-  null,
-  2
-);
+const defaultRunContents = "";
 
 const cardItems = catalogItems.filter((item): item is CardItem => item.kind === "card");
 const relicItems = catalogItems.filter(isRelicItem);
@@ -73,7 +57,6 @@ const catalogKindOptions: { value: CatalogKindFilter; label: string }[] = [
 ];
 
 function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>("wiki");
   const [activeCatalogKind, setActiveCatalogKind] = useState<CatalogKindFilter>("card");
   const [searchQuery, setSearchQuery] = useState("");
   const [rarityFilter, setRarityFilter] = useState<RarityFilter>("All");
@@ -81,7 +64,8 @@ function App() {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("All");
   const [colorFilter, setColorFilter] = useState<ColorFilter>("All");
   const [availabilityFilter, setAvailabilityFilter] = useState<AvailabilityFilter>("All");
-  const [runJson, setRunJson] = useState(defaultRunJson);
+  const [runContents, setRunContents] = useState(defaultRunContents);
+  const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | undefined>();
   const [analysis, setAnalysis] = useState<AnalysisState>({
     status: "idle",
     errors: [],
@@ -89,7 +73,7 @@ function App() {
     recommendations: []
   });
 
-  const visibleCatalogItems = useMemo(() => {
+  const filteredCatalogItems = useMemo(() => {
     const normalizedQuery = normalizeName(searchQuery);
 
     return catalogItems.filter((item) => {
@@ -131,6 +115,21 @@ function App() {
     });
   }, [activeCatalogKind, availabilityFilter, colorFilter, rarityFilter, relicRarityFilter, searchQuery, typeFilter]);
 
+  const focusedItemIds = useMemo(
+    () => new Set(selectedRecommendation?.relatedItemIds ?? []),
+    [selectedRecommendation]
+  );
+
+  const focusedCatalogItems = useMemo(() => {
+    if (focusedItemIds.size === 0) {
+      return undefined;
+    }
+
+    return catalogItems.filter((item) => focusedItemIds.has(item.id));
+  }, [focusedItemIds]);
+
+  const visibleCatalogItems = focusedCatalogItems ?? filteredCatalogItems;
+
   function resetFilters() {
     setSearchQuery("");
     setRarityFilter("All");
@@ -141,7 +140,9 @@ function App() {
   }
 
   function analyzeRun() {
-    const parsed = parseRunStateJson(runJson, catalogItems);
+    const parsed = parseRunStateJson(runContents, catalogItems);
+
+    setSelectedRecommendation(undefined);
 
     if (!parsed.ok) {
       setAnalysis({ status: "error", errors: parsed.errors, warnings: [], recommendations: [] });
@@ -157,6 +158,12 @@ function App() {
     });
   }
 
+  function handleRunContentsChange(value: string) {
+    setRunContents(value);
+    setSelectedRecommendation(undefined);
+    setAnalysis({ status: "idle", errors: [], warnings: [], recommendations: [] });
+  }
+
   function handleRunFileUpload(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
 
@@ -167,14 +174,15 @@ function App() {
     const reader = new FileReader();
 
     reader.addEventListener("load", () => {
-      setRunJson(typeof reader.result === "string" ? reader.result : "");
+      setRunContents(typeof reader.result === "string" ? reader.result : "");
+      setSelectedRecommendation(undefined);
       setAnalysis({ status: "idle", errors: [], warnings: [], recommendations: [] });
     });
 
     reader.addEventListener("error", () => {
       setAnalysis({
         status: "error",
-        errors: ["Could not read the selected run file."],
+        errors: ["Could not read the selected .run file."],
         warnings: [],
         recommendations: []
       });
@@ -182,6 +190,10 @@ function App() {
 
     reader.readAsText(file);
     event.target.value = "";
+  }
+
+  function clearRecommendationFocus() {
+    setSelectedRecommendation(undefined);
   }
 
   return (
@@ -192,25 +204,6 @@ function App() {
           <h1>Spire Guide</h1>
         </div>
 
-        <nav className="tab-list" aria-label="Guide sections">
-          <button
-            type="button"
-            className={activeTab === "wiki" ? "tab-button active" : "tab-button"}
-            aria-pressed={activeTab === "wiki"}
-            onClick={() => setActiveTab("wiki")}
-          >
-            Wiki Catalog
-          </button>
-          <button
-            type="button"
-            className={activeTab === "run-helper" ? "tab-button active" : "tab-button"}
-            aria-pressed={activeTab === "run-helper"}
-            onClick={() => setActiveTab("run-helper")}
-          >
-            Run Helper
-          </button>
-        </nav>
-
         <div className="sidebar-summary">
           <span>{cardItems.length} cards</span>
           <span>{relicItems.length} relics</span>
@@ -220,9 +213,64 @@ function App() {
         </div>
       </header>
 
-      <main className="workspace">
-        {activeTab === "wiki" ? (
-          <section className="wiki-view" aria-label="Wiki catalog">
+      <main className="workbench">
+          <section className="run-helper-pane" aria-label="Run helper">
+            <div className="run-editor">
+              <label className="file-upload">
+                <span>Upload .run file</span>
+                <input
+                  aria-label="Upload .run file"
+                  type="file"
+                  accept=".run,.json,application/json,text/plain"
+                  onChange={handleRunFileUpload}
+                />
+              </label>
+              <label htmlFor="run-contents">RUN file contents</label>
+              <textarea
+                id="run-contents"
+                value={runContents}
+                onChange={(event) => handleRunContentsChange(event.target.value)}
+                spellCheck={false}
+              />
+              <button type="button" className="primary-action" onClick={analyzeRun}>
+                Analyze Run
+              </button>
+            </div>
+
+            <div className="analysis-panel">
+              {analysis.errors.length > 0 ? (
+                <div className="notice error" role="alert">
+                  {analysis.errors.map((error) => (
+                    <p key={error}>{error}</p>
+                  ))}
+                </div>
+              ) : null}
+
+              {analysis.warnings.length > 0 ? (
+                <div className="notice warning">
+                  {analysis.warnings.map((warning) => (
+                    <p key={warning}>{warning}</p>
+                  ))}
+                </div>
+              ) : null}
+
+              {analysis.status === "ready" ? (
+                <RunSummary
+                  run={analysis.run}
+                  recommendations={analysis.recommendations}
+                  onSelectRecommendation={setSelectedRecommendation}
+                  selectedRecommendationTitle={selectedRecommendation?.title}
+                />
+              ) : (
+                <div className="empty-panel">
+                  <h2>Run Helper</h2>
+                  <p>Paste or upload a .run file to begin.</p>
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className="wiki-evidence-pane" aria-label="Wiki evidence">
             <form className="filter-bar" aria-label="Catalog filters">
               <div className="kind-switcher" aria-label="Catalog sections">
                 {catalogKindOptions.map((option) => (
@@ -303,11 +351,20 @@ function App() {
               </button>
             </form>
 
-            <section className="card-results" aria-label="Catalog results">
+            {selectedRecommendation ? (
+              <div className="focus-banner">
+                <span>Focused by: {selectedRecommendation.title}</span>
+                <button type="button" onClick={clearRecommendationFocus}>
+                  Clear focus
+                </button>
+              </div>
+            ) : null}
+
+            <section className="wiki-results" aria-label="Wiki evidence results">
               {visibleCatalogItems.length > 0 ? (
-                <ul aria-label="Catalog results">
+                <ul className="wiki-tile-grid" aria-label="Wiki evidence results">
                   {visibleCatalogItems.map((item) => (
-                    <CatalogRow key={item.id} item={item} />
+                    <CatalogTile key={item.id} item={item} focused={focusedItemIds.has(item.id)} />
                   ))}
                 </ul>
               ) : (
@@ -323,59 +380,12 @@ function App() {
               under {metadata.license}.
             </p>
           </section>
-        ) : (
-          <section className="run-helper-view" aria-label="Run helper">
-            <div className="run-editor">
-              <label className="file-upload">
-                <span>Upload run file</span>
-                <input type="file" accept=".run,.json,application/json,text/plain" onChange={handleRunFileUpload} />
-              </label>
-              <label htmlFor="run-json">Current run JSON</label>
-              <textarea
-                id="run-json"
-                value={runJson}
-                onChange={(event) => setRunJson(event.target.value)}
-                spellCheck={false}
-              />
-              <button type="button" className="primary-action" onClick={analyzeRun}>
-                Analyze Run
-              </button>
-            </div>
-
-            <div className="analysis-panel">
-              {analysis.errors.length > 0 ? (
-                <div className="notice error" role="alert">
-                  {analysis.errors.map((error) => (
-                    <p key={error}>{error}</p>
-                  ))}
-                </div>
-              ) : null}
-
-              {analysis.warnings.length > 0 ? (
-                <div className="notice warning">
-                  {analysis.warnings.map((warning) => (
-                    <p key={warning}>{warning}</p>
-                  ))}
-                </div>
-              ) : null}
-
-              {analysis.status === "ready" ? (
-                <RunSummary run={analysis.run} recommendations={analysis.recommendations} />
-              ) : (
-                <div className="empty-panel">
-                  <h2>Run Helper</h2>
-                  <p>Paste a current run payload to surface deck risks and card-choice recommendations.</p>
-                </div>
-              )}
-            </div>
-          </section>
-        )}
       </main>
     </div>
   );
 }
 
-function CardRow({ card }: { card: CardItem }) {
+function CardTile({ card, focused }: { card: CardItem; focused: boolean }) {
   const [showUpgraded, setShowUpgraded] = useState(false);
   const displayName = getDisplayName(card);
   const imageSource = showUpgraded && card.images?.upgraded ? card.images.upgraded : card.images?.normal;
@@ -384,13 +394,15 @@ function CardRow({ card }: { card: CardItem }) {
 
   return (
     <li>
-      <article className="card-row" aria-label={displayName}>
+      <article className={focused ? "wiki-tile card-tile focused" : "wiki-tile card-tile"} aria-label={displayName}>
         {imageSource ? <img src={imageSource} alt={`${displayName} card art`} className="card-image" /> : null}
 
         <div className="card-copy">
           <h2>{displayName}</h2>
-          <p className="card-meta">
-            {card.rarity} - {card.character} - {card.cardType}
+          <p className="tile-meta">
+            <span>{card.rarity}</span>
+            <span>{card.character}</span>
+            <span>{card.cardType}</span>
           </p>
           <p className="card-text">{renderCardText(rulesText)}</p>
           <div className="card-actions">
@@ -409,35 +421,36 @@ function CardRow({ card }: { card: CardItem }) {
   );
 }
 
-function CatalogRow({ item }: { item: CatalogItem }) {
+function CatalogTile({ item, focused }: { item: CatalogItem; focused: boolean }) {
   if (isCardItem(item)) {
-    return <CardRow card={item} />;
+    return <CardTile card={item} focused={focused} />;
   }
 
   if (isRelicItem(item)) {
-    return <RelicRow relic={item} />;
+    return <RelicTile relic={item} focused={focused} />;
   }
 
   if (isPotionItem(item)) {
-    return <PotionRow potion={item} />;
+    return <PotionTile potion={item} focused={focused} />;
   }
 
   if (isCharacterItem(item)) {
-    return <CharacterRow character={item} />;
+    return <CharacterTile character={item} focused={focused} />;
   }
 
   return null;
 }
 
-function RelicRow({ relic }: { relic: RelicItem }) {
+function RelicTile({ relic, focused }: { relic: RelicItem; focused: boolean }) {
   return (
     <li>
-      <article className="catalog-row" aria-label={relic.name}>
+      <article className={focused ? "wiki-tile relic-tile focused" : "wiki-tile relic-tile"} aria-label={relic.name}>
         {relic.image ? <img src={relic.image} alt={`${relic.name} relic`} className="item-image" /> : null}
         <div className="card-copy">
           <h2>{relic.name}</h2>
-          <p className="card-meta">
-            {relic.rarity} - {relic.character ?? "Any"}
+          <p className="tile-meta">
+            <span>{relic.rarity}</span>
+            <span>{relic.character ?? "Any"}</span>
           </p>
           <p className="card-text">{renderCardText(relic.text)}</p>
           {relic.flavorText ? <p className="flavor-text">{relic.flavorText}</p> : null}
@@ -447,15 +460,16 @@ function RelicRow({ relic }: { relic: RelicItem }) {
   );
 }
 
-function PotionRow({ potion }: { potion: PotionItem }) {
+function PotionTile({ potion, focused }: { potion: PotionItem; focused: boolean }) {
   return (
     <li>
-      <article className="catalog-row" aria-label={potion.name}>
+      <article className={focused ? "wiki-tile potion-tile focused" : "wiki-tile potion-tile"} aria-label={potion.name}>
         {potion.image ? <img src={potion.image} alt={`${potion.name} potion`} className="item-image" /> : null}
         <div className="card-copy">
           <h2>{potion.name}</h2>
-          <p className="card-meta">
-            {potion.rarity} - {potion.character ?? "Any"}
+          <p className="tile-meta">
+            <span>{potion.rarity}</span>
+            <span>{potion.character ?? "Any"}</span>
           </p>
           <p className="card-text">{renderCardText(potion.text)}</p>
           {potion.upgradedText && potion.upgradedText !== potion.text ? (
@@ -469,15 +483,16 @@ function PotionRow({ potion }: { potion: PotionItem }) {
   );
 }
 
-function CharacterRow({ character }: { character: CharacterItem }) {
+function CharacterTile({ character, focused }: { character: CharacterItem; focused: boolean }) {
   return (
     <li>
-      <article className="catalog-row" aria-label={character.name}>
+      <article className={focused ? "wiki-tile character-tile focused" : "wiki-tile character-tile"} aria-label={character.name}>
         {character.image ? <img src={character.image} alt={`${character.name}`} className="character-image" /> : null}
         <div className="card-copy">
           <h2>{character.name}</h2>
-          <p className="card-meta">
-            {character.maxHp} HP - {character.startingRelic}
+          <p className="tile-meta">
+            <span>{character.maxHp} HP</span>
+            <span>{character.startingRelic}</span>
           </p>
           <p className="card-text">{character.text}</p>
           <p className="card-text">
@@ -534,7 +549,17 @@ function AvailabilitySelect({
   );
 }
 
-function RunSummary({ run, recommendations }: { run: CurrentRunState; recommendations: Recommendation[] }) {
+function RunSummary({
+  run,
+  recommendations,
+  onSelectRecommendation,
+  selectedRecommendationTitle
+}: {
+  run: CurrentRunState;
+  recommendations: Recommendation[];
+  onSelectRecommendation: (recommendation: Recommendation) => void;
+  selectedRecommendationTitle?: string;
+}) {
   return (
     <>
       <div className="run-stats">
@@ -566,13 +591,23 @@ function RunSummary({ run, recommendations }: { run: CurrentRunState; recommenda
       <div className="recommendation-list" aria-label="Recommendations">
         {recommendations.length > 0 ? (
           recommendations.map((recommendation) => (
-            <article key={recommendation.title} className="recommendation-card">
-              <div>
-                <h2>{recommendation.title}</h2>
-                <p>{recommendation.explanation}</p>
-              </div>
+            <button
+              key={recommendation.title}
+              type="button"
+              aria-label={recommendation.title}
+              className={
+                selectedRecommendationTitle === recommendation.title
+                  ? "recommendation-card selected"
+                  : "recommendation-card"
+              }
+              onClick={() => onSelectRecommendation(recommendation)}
+            >
+              <span className="recommendation-copy">
+                <strong>{recommendation.title}</strong>
+                <span>{recommendation.explanation}</span>
+              </span>
               <span className={`priority priority-${recommendation.priority}`}>{recommendation.priority}</span>
-            </article>
+            </button>
           ))
         ) : (
           <p className="empty-state">No recommendations for this run state yet.</p>
